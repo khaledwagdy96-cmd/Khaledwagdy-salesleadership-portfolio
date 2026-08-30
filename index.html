@@ -83,9 +83,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
 /* ============ LANG TOGGLE ============ */
 .lang-toggle{
   position:fixed;
-  top:20px;
-  inset-inline-end:20px;
-  z-index:200;
+  top:78px;
+  inset-inline-end:24px;
+  z-index:260;
   display:flex;
   background:var(--ink);
   border-radius:999px;
@@ -1067,6 +1067,210 @@ html[dir="rtl"] .skill-card li::before{inset-inline-start:auto;inset-inline-end:
   font-size:12px;
   color:var(--steel-light);
 }
+
+/* ============================================================
+   V3 ADDITIONS — Navbar, Hero redesign, Interactive polish
+   ============================================================ */
+
+/* ---- Grain texture (subtle, on dark sections only) ---- */
+.grain{
+  position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0.035;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- Loader ---- */
+#loader{
+  position:fixed;inset:0;z-index:9999;background:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity 0.6s cubic-bezier(.2,.8,.2,1), visibility 0.6s;
+}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none;}
+#loader .loader-mark{
+  font-family:var(--f-display);font-weight:900;font-size:15px;letter-spacing:0.3em;
+  color:var(--gold);opacity:0;animation:loaderIn 1.2s ease forwards 0.15s;
+}
+@keyframes loaderIn{0%{opacity:0;letter-spacing:0.6em;}100%{opacity:1;letter-spacing:0.3em;}}
+
+/* ---- Scroll progress bar ---- */
+#scroll-progress{
+  position:fixed;top:0;left:0;height:2.5px;background:var(--gold);z-index:400;width:0%;
+  transition:width 0.1s linear;
+}
+
+/* ---- Custom cursor (desktop only) ---- */
+@media (hover:hover) and (pointer:fine){
+  body{cursor:none;}
+  #cursor-dot, #cursor-ring{
+    position:fixed;top:0;left:0;pointer-events:none;z-index:9998;
+    border-radius:50%;transform:translate(-50%,-50%);
+  }
+  #cursor-dot{width:6px;height:6px;background:var(--gold);}
+  #cursor-ring{
+    width:32px;height:32px;border:1px solid rgba(184,134,59,0.5);
+    transition:width 0.2s ease,height 0.2s ease,opacity 0.2s ease,border-color 0.2s ease;
+  }
+  #cursor-ring.grow{width:52px;height:52px;border-color:var(--gold);}
+}
+@media (hover:none){#cursor-dot,#cursor-ring{display:none;}}
+
+/* ---- Back to top ---- */
+#back-to-top{
+  position:fixed;bottom:28px;left:28px;z-index:300;
+  width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--paper);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 26px rgba(0,0,0,0.25);
+  opacity:0;visibility:hidden;transform:translateY(12px);
+  transition:opacity 0.35s ease,visibility 0.35s,transform 0.35s cubic-bezier(.2,.8,.2,1),background 0.3s ease;
+}
+#back-to-top.show{opacity:1;visibility:visible;transform:translateY(0);}
+@media (hover:hover) and (pointer:fine){
+  #back-to-top:hover{background:var(--gold);color:var(--ink);}
+}
+
+/* ---- WhatsApp floating button ---- */
+#whatsapp-btn{
+  position:fixed;bottom:28px;right:28px;z-index:300;
+  width:58px;height:58px;border-radius:50%;background:#25D366;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 30px rgba(37,211,102,0.4);
+  transition:transform 0.3s cubic-bezier(.2,.8,.2,1);
+  animation:wa-pulse 2.6s infinite;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+@media (hover:hover) and (pointer:fine){
+  #whatsapp-btn:hover{transform:scale(1.08);}
+}
+@keyframes wa-pulse{
+  0%,100%{box-shadow:0 12px 30px rgba(37,211,102,0.4);}
+  50%{box-shadow:0 12px 30px rgba(37,211,102,0.4),0 0 0 10px rgba(37,211,102,0.12);}
+}
+
+/* ---- Sticky navbar ---- */
+#site-nav{
+  position:fixed;top:0;left:0;right:0;z-index:250;
+  padding:18px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+}
+#site-nav.scrolled{
+  background:rgba(20,24,31,0.86);backdrop-filter:blur(14px);
+  padding-block:12px;box-shadow:0 4px 24px rgba(0,0,0,0.2);
+}
+.nav-logo{
+  font-family:var(--f-mono);font-weight:700;font-size:14px;color:var(--paper);
+  letter-spacing:0.06em;display:flex;align-items:center;gap:8px;
+}
+.nav-logo .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);}
+.nav-links{display:flex;gap:6px;align-items:center;}
+@media (max-width:900px){.nav-links{display:none;}}
+.nav-links a{
+  font-family:var(--f-mono);font-size:12px;color:var(--steel-light);
+  padding:8px 14px;border-radius:999px;transition:all 0.25s ease;letter-spacing:0.03em;
+}
+.nav-links a:hover{color:var(--paper);}
+.nav-links a.active{color:var(--ink);background:var(--gold);}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.nav-cta{
+  font-family:var(--f-mono);font-size:12px;padding:9px 18px;border-radius:999px;
+  border:1px solid rgba(247,245,240,0.25);color:var(--paper);transition:all 0.25s ease;
+}
+.nav-cta:hover{background:var(--paper);color:var(--ink);border-color:var(--paper);}
+.nav-burger{display:none;width:38px;height:38px;border-radius:50%;border:1px solid rgba(247,245,240,0.25);align-items:center;justify-content:center;color:var(--paper);}
+@media (max-width:900px){.nav-burger{display:flex;}}
+.mobile-menu{
+  position:fixed;inset:0;background:var(--ink);z-index:260;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+  opacity:0;visibility:hidden;transition:opacity 0.35s ease,visibility 0.35s;
+}
+.mobile-menu.open{opacity:1;visibility:visible;}
+.mobile-menu a{font-family:var(--f-display);font-size:26px;color:var(--paper);font-weight:700;}
+.mobile-menu-close{position:absolute;top:24px;inset-inline-end:24px;color:var(--paper);width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(247,245,240,0.25);border-radius:50%;}
+
+/* ---- New Hero w/ slideshow bg ---- */
+.hero-v2{
+  min-height:100svh;position:relative;overflow:hidden;
+  display:flex;align-items:center;background:var(--ink);
+  padding-block:120px 80px;
+}
+.hero-slideshow{position:absolute;inset:0;z-index:0;}
+.hero-slideshow img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;filter:grayscale(0.15) brightness(0.85) contrast(1.05);
+  animation:slideshow 24s infinite;
+}
+.hero-slideshow img:nth-child(1){animation-delay:0s;}
+.hero-slideshow img:nth-child(2){animation-delay:6s;}
+.hero-slideshow img:nth-child(3){animation-delay:12s;}
+.hero-slideshow img:nth-child(4){animation-delay:18s;}
+@keyframes slideshow{
+  0%{opacity:0;}
+  3%{opacity:0.85;}
+  22%{opacity:0.85;}
+  27%{opacity:0;}
+  100%{opacity:0;}
+}
+.hero-scrim{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg, rgba(20,24,31,0.25) 0%, rgba(20,24,31,0.6) 55%, var(--ink) 100%);
+}
+.hero-v2 .hero-inner{position:relative;z-index:2;}
+.hero-services-row{
+  display:flex;gap:28px;margin-top:52px;flex-wrap:wrap;
+  padding-top:32px;border-top:1px solid var(--line-dark);
+}
+.hero-service{font-family:var(--f-mono);font-size:12px;color:var(--steel-light);display:flex;align-items:center;gap:8px;}
+.hero-service::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--gold);}
+
+/* ---- Magnetic buttons ---- */
+.magnetic{will-change:transform;}
+
+/* ---- Mission / Vision ---- */
+.mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);border:1px solid var(--line);margin-top:8px;}
+@media (max-width:760px){.mv-grid{grid-template-columns:1fr;}}
+.mv-cell{background:var(--paper);padding:44px 36px;}
+.mv-cell .mv-icon{font-family:var(--f-mono);font-size:11px;color:var(--gold);letter-spacing:0.1em;}
+.mv-cell h3{font-family:var(--f-display);font-weight:800;font-size:26px;margin-top:14px;}
+.mv-cell p{margin-top:16px;font-size:15.5px;color:var(--steel);line-height:1.75;max-width:440px;}
+
+/* ---- What I Believe (v3 palette-matched) ---- */
+.believe-sec{background:var(--ink);color:var(--paper);position:relative;}
+.believe-quote{
+  font-family:var(--f-display);font-weight:600;font-size:clamp(22px,3.1vw,34px);
+  line-height:1.55;max-width:880px;color:var(--paper);
+}
+.believe-quote .hl{color:var(--gold-soft);font-style:italic;}
+.believe-attr{margin-top:28px;font-family:var(--f-mono);font-size:12.5px;color:var(--steel-light);}
+.believe-list{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(247,245,240,0.1);}
+@media (max-width:800px){.believe-list{grid-template-columns:1fr;}}
+.believe-item{background:var(--ink);padding:28px 6px 6px 0;}
+.believe-item-num{font-family:var(--f-mono);font-size:12px;color:var(--gold-soft);}
+.believe-item h4{font-family:var(--f-display);font-weight:700;font-size:19px;margin-top:12px;color:var(--paper);}
+.believe-item p{margin-top:10px;font-size:14px;color:var(--steel-light);line-height:1.65;}
+
+/* ---- How I Work ---- */
+.work-grid{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+@media (max-width:900px){.work-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:520px){.work-grid{grid-template-columns:1fr;}}
+.work-step{padding:30px 20px;border-inline-end:1px solid var(--line);transition:background 0.3s ease;}
+.work-step:hover{background:var(--paper-dim);}
+.work-step-num{font-family:var(--f-mono);font-size:12px;color:var(--green);}
+.work-step h4{font-family:var(--f-display);font-weight:800;font-size:18px;margin-top:12px;}
+.work-step p{margin-top:8px;font-size:13px;color:var(--steel);line-height:1.6;}
+
+/* ---- Case Study ---- */
+.case-sec{background:var(--paper-dim);}
+.case-meta{display:flex;gap:32px;margin-top:28px;flex-wrap:wrap;}
+.case-meta-item{font-family:var(--f-mono);font-size:11.5px;color:var(--steel);}
+.case-meta-item b{display:block;color:var(--ink);font-size:14px;margin-top:4px;font-family:var(--f-body);}
+.case-stages{margin-top:56px;}
+.case-stage{display:grid;grid-template-columns:170px 1fr;gap:36px;padding-block:36px;border-top:1px solid var(--line);}
+@media (max-width:760px){.case-stage{grid-template-columns:1fr;gap:10px;}}
+.case-stage-label{font-family:var(--f-mono);font-size:11.5px;color:var(--gold);letter-spacing:0.08em;text-transform:uppercase;}
+.case-stage h3{font-family:var(--f-display);font-weight:700;font-size:20px;margin-top:8px;}
+.case-stage p{margin-top:12px;font-size:15px;color:var(--ink-soft);line-height:1.75;max-width:660px;}
+.case-map-frame{margin-top:44px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--ink);padding:18px;}
+.case-map-frame img{width:100%;border-radius:8px;transition:transform 0.6s cubic-bezier(.2,.8,.2,1);}
+.case-map-frame:hover img{transform:scale(1.03);}
 </style>
 </head>
 <body>
@@ -1077,7 +1281,55 @@ html[dir="rtl"] .skill-card li::before{inset-inline-start:auto;inset-inline-end:
 </div>
 
 <!-- ============ HERO ============ -->
-<header class="hero" id="hero">
+<div id="loader"><div class="loader-mark">KW</div></div>
+<div class="grain"></div>
+<div id="scroll-progress"></div>
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<nav id="site-nav">
+  <a href="#hero" class="nav-logo"><span class="dot"></span> KW</a>
+  <div class="nav-links">
+    <a href="#hero" data-section="hero" data-t="nav.home">الرئيسية</a>
+    <a href="#journey" data-section="journey" data-t="nav.journey">المسيرة</a>
+    <a href="#valu" data-section="valu" data-t="nav.projects">المشاريع</a>
+    <a href="#recognition" data-section="recognition" data-t="nav.recognition">التقدير</a>
+    <a href="#redcrescent" data-section="redcrescent" data-t="nav.volunteer">التطوع</a>
+    <a href="#skills" data-section="skills" data-t="nav.skills">المهارات</a>
+  </div>
+  <div class="nav-right">
+    <a class="nav-cta magnetic" href="#connect-final" data-t="nav.cta">لنتحدث</a>
+    <button class="nav-burger" id="burger-btn" aria-label="menu">
+      <svg width="18" height="14" viewBox="0 0 18 14" fill="none"><path d="M0 1H18M0 7H18M0 13H18" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <button class="mobile-menu-close" id="mobile-menu-close">✕</button>
+  <a href="#hero" data-t="nav.home">الرئيسية</a>
+  <a href="#journey" data-t="nav.journey">المسيرة</a>
+  <a href="#valu" data-t="nav.projects">المشاريع</a>
+  <a href="#recognition" data-t="nav.recognition">التقدير</a>
+  <a href="#redcrescent" data-t="nav.volunteer">التطوع</a>
+  <a href="#skills" data-t="nav.skills">المهارات</a>
+</div>
+
+<a id="whatsapp-btn" href="https://wa.me/201156910186" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.92 0-2.65-1.03-5.14-2.9-7.01A9.87 9.87 0 0 0 12.04 2m0 1.67c2.24 0 4.35.87 5.93 2.46a8.23 8.23 0 0 1 2.43 5.86c0 4.58-3.73 8.31-8.32 8.31a8.3 8.3 0 0 1-4.21-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.27-4.42c0-4.58 3.73-8.35 8.23-8.35m-4.6 4.75c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.03 0 1.2.87 2.36.99 2.52.12.16 1.7 2.72 4.2 3.7 2.08.82 2.5.66 2.95.62.45-.04 1.46-.6 1.66-1.17.2-.58.2-1.08.14-1.18-.06-.1-.22-.16-.46-.28-.24-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.56.12-.16.24-.64.8-.78.97-.14.16-.29.18-.53.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.35-1.67-.14-.24-.02-.37.11-.49.11-.11.24-.29.36-.43.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.56-1.36-.78-1.86-.2-.5-.42-.42-.56-.43z"/></svg>
+</a>
+
+<button id="back-to-top" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<header class="hero hero-v2" id="hero">
+  <div class="hero-slideshow" aria-hidden="true">
+    <img src="images/valu-team-large.jpg" alt="">
+    <img src="images/rc-sisi-group.jpg" alt="">
+    <img src="images/lemarche-01.jpg" alt="">
+    <img src="images/coach-01.jpg" alt="">
+  </div>
+  <div class="hero-scrim"></div>
   <div class="hero-inner">
     <div class="hero-text-col">
       <div class="hero-eyebrow" data-t="hero.eyebrow">Cairo, Egypt — Sales Leadership</div>
@@ -1088,12 +1340,18 @@ html[dir="rtl"] .skill-card li::before{inset-inline-start:auto;inset-inline-end:
         <span data-t="hero.meta2">10+ Years Experience</span>
       </div>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="https://linkedin.com/in/khaled-wagdy-569687239" target="_blank" rel="noopener">
-          <span data-t="hero.cta1">تواصل على لينكدإن</span>
+        <a class="btn btn-primary magnetic" href="#valu">
+          <span data-t="hero.cta3">استعرض الخدمات</span>
         </a>
-        <a class="btn btn-ghost" href="#journey">
-          <span data-t="hero.cta2">استعرض المسيرة المهنية</span>
+        <a class="btn btn-ghost magnetic" href="#connect-final">
+          <span data-t="hero.cta2">تواصل معايا</span>
         </a>
+      </div>
+      <div class="hero-services-row">
+        <span class="hero-service" data-t="hero.svc1">قيادة فرق مبيعات</span>
+        <span class="hero-service" data-t="hero.svc2">تصميم مناطق عمل</span>
+        <span class="hero-service" data-t="hero.svc3">برامج سفراء وتفعيل</span>
+        <span class="hero-service" data-t="hero.svc4">تدريب وتطوير فرق</span>
       </div>
     </div>
     <div class="hero-photo-col">
@@ -1137,6 +1395,71 @@ html[dir="rtl"] .skill-card li::before{inset-inline-start:auto;inset-inline-end:
 <main id="main-content">
 
 <!-- ============ JOURNEY / TIMELINE ============ -->
+<!-- ============ MISSION / VISION ============ -->
+<section id="mission-vision">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="pin" data-t="mv.eyebrow">الرسالة والرؤية</span>
+      <h2 data-t="mv.title">ليه بعمل اللي بعمله</h2>
+    </div>
+    <div class="mv-grid reveal">
+      <div class="mv-cell">
+        <div class="mv-icon" data-t="mv.mission.tag">MISSION</div>
+        <h3 data-t="mv.mission.h">الرسالة</h3>
+        <p data-t="mv.mission.p">أبني فرق مبيعات قادرة تحوّل أي استراتيجية لنمو حقيقي مقاس بالأرقام — من خلال أنظمة عمل واضحة، وقيادة تفهم اختلاف الناس بدل ما تفرض عليهم قالب واحد.</p>
+      </div>
+      <div class="mv-cell">
+        <div class="mv-icon" data-t="mv.vision.tag">VISION</div>
+        <h3 data-t="mv.vision.h">الرؤية</h3>
+        <p data-t="mv.vision.p">أبقى مرجع موثوق في بناء وتوسيع فرق المبيعات في السوق المصري — قائد يُطلب رأيه مش بس نتايجه، وتترك بصمة أنظمة تفضل شغالة حتى بعد ما يتغير الأشخاص.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT I BELIEVE ============ -->
+<section class="believe-sec">
+  <div class="wrap">
+    <span class="pin gold reveal" data-t="believe.eyebrow">ما أؤمن به</span>
+    <p class="believe-quote reveal" style="margin-top:22px;" data-t="believe.quote">مفيش موظف <span class="hl">عاجز</span> عن أداء دوره كويس؛ أحيانًا هو محتاج بس التوجيه الصح، الدعم، والمحاسبة. القيادة مش مقاس واحد يناسب الكل — الناس بتفكر وبتتعلم وبتستجيب بطرق مختلفة. دور القائد إنه يفهم الفروق دي، يطلق إمكانيات كل شخص، ويميّز بين اللي بيسعى يوصل لأبعد من كده واللي مكتفي إنه يحقق المطلوب بس.</p>
+    <div class="believe-attr reveal" data-t="believe.attr">— خالد وجدي</div>
+    <div class="believe-list reveal">
+      <div class="believe-item">
+        <div class="believe-item-num">01</div>
+        <h4 data-t="believe.i1.h">لا يوجد موظف عاجز</h4>
+        <p data-t="believe.i1.p">كل شخص قادر على الأداء الجيد لو حصل على التوجيه والدعم والمحاسبة الصح.</p>
+      </div>
+      <div class="believe-item">
+        <div class="believe-item-num">02</div>
+        <h4 data-t="believe.i2.h">القيادة مش مقاس واحد</h4>
+        <p data-t="believe.i2.p">الناس بتفكر وبتتعلم وبتستجيب بطرق مختلفة، فطريقة التعامل لازم تختلف باختلافهم.</p>
+      </div>
+      <div class="believe-item">
+        <div class="believe-item-num">03</div>
+        <h4 data-t="believe.i3.h">اعرف مين بيسعى لأبعد</h4>
+        <p data-t="believe.i3.p">دور القائد إنه يميّز بين اللي بيسعى يوصل لأبعد واللي مكتفي بتحقيق المطلوب بس.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW I WORK ============ -->
+<section id="how-i-work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="pin" data-t="work.eyebrow">أسلوب العمل</span>
+      <h2 data-t="work.title">إطار عملي بيتكرر في كل دور قدته</h2>
+    </div>
+  </div>
+  <div class="work-grid reveal">
+    <div class="work-step"><div class="work-step-num">01</div><h4 data-t="work.s1.h">فهم</h4><p data-t="work.s1.p">السوق · العميل · الفريق</p></div>
+    <div class="work-step"><div class="work-step-num">02</div><h4 data-t="work.s2.h">هيكلة</h4><p data-t="work.s2.p">المناطق · الأدوار · المؤشرات</p></div>
+    <div class="work-step"><div class="work-step-num">03</div><h4 data-t="work.s3.h">تنفيذ</h4><p data-t="work.s3.p">الميداني · التليسيلز · الشراكات</p></div>
+    <div class="work-step"><div class="work-step-num">04</div><h4 data-t="work.s4.h">قياس</h4><p data-t="work.s4.p">الأداء · التحويل · الإيرادات</p></div>
+    <div class="work-step"><div class="work-step-num">05</div><h4 data-t="work.s5.h">توسّع</h4><p data-t="work.s5.p">الفريق · العمليات · السوق</p></div>
+  </div>
+</section>
+
 <section id="journey">
   <div class="wrap">
     <div class="section-head reveal">
@@ -1296,9 +1619,52 @@ html[dir="rtl"] .skill-card li::before{inset-inline-start:auto;inset-inline-end:
   </div>
 </section>
 
+<!-- ============ FEATURED CASE STUDY ============ -->
+<section class="case-sec" id="case-study">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="pin qd" data-t="case.eyebrow">دراسة حالة مميزة</span>
+      <h2 style="margin-top:16px;font-family:var(--f-display);font-weight:800;font-size:clamp(28px,4.5vw,46px);" data-t="case.title">نموذج التقسيم الجغرافي لمناطق المبيعات</h2>
+      <p style="margin-top:16px;font-size:17px;color:var(--steel);max-width:640px;" data-t="case.sub">إزاي حوّلت فريق مبيعات مبعثر جغرافيًا إلى نظام مناطق متوازن قابل للقياس، خلال أقل من 90 يوم.</p>
+      <div class="case-meta">
+        <div class="case-meta-item" data-t="case.meta1.l">الدور<b data-t="case.meta1.v">Sales Manager</b></div>
+        <div class="case-meta-item" data-t="case.meta2.l">النطاق<b data-t="case.meta2.v">القاهرة الكبرى، الجيزة، الإسكندرية</b></div>
+        <div class="case-meta-item" data-t="case.meta3.l">النتيجة<b data-t="case.meta3.v">نمو ×27 خلال 90 يومًا</b></div>
+      </div>
+    </div>
+
+    <div class="case-stages">
+      <div class="case-stage reveal">
+        <div class="case-stage-label" data-t="case.s1.label">التحدي</div>
+        <div><h3 data-t="case.s1.h">فريق مبيعات بيتوسّع بسرعة من غير خريطة عمل واضحة</h3>
+          <p data-t="case.s1.p">عند التعيين في مارس 2026، كان المطلوب بناء فريق مبيعات ميداني وتليسيلز من الصفر يغطي القاهرة الكبرى والإسكندرية. من غير تقسيم واضح للمسؤوليات الجغرافية، أي فريق بيكبر بالسرعة دي معرّض لتداخل الجهود وصعوبة قياس أداء كل منطقة بشكل مستقل.</p></div>
+      </div>
+      <div class="case-stage reveal">
+        <div class="case-stage-label" data-t="case.s2.label">الأسلوب</div>
+        <div><h3 data-t="case.s2.h">تصميم نظام مناطق حول نقاط مركزية</h3>
+          <p data-t="case.s2.p">صمّمت تقسيمًا جغرافيًا (Territory Mapping) يقسّم القاهرة الكبرى والجيزة والإسكندرية إلى 11 منطقة عمل متوازنة، كل منطقة مبنية حول نقطة مركزية تغطي عدة أحياء مجاورة.</p></div>
+      </div>
+      <div class="case-stage reveal">
+        <div class="case-stage-label" data-t="case.s3.label">التنفيذ</div>
+        <div><h3 data-t="case.s3.h">بناء ثلاثة فرق تشتغل على نفس الخريطة</h3>
+          <p data-t="case.s3.p">فريق ميداني لتفعيل الشركاء وتدريب الفروع، فريق تليسيلز لتفعيل العملاء غير النشطين، وبرنامج سفراء طلابي (200+ سفير) لاكتساب العملاء عبر الجامعات. كل فريق عارف منطقته ومسؤول عن نتيجتها.</p></div>
+      </div>
+      <div class="case-stage reveal">
+        <div class="case-stage-label" data-t="case.s4.label">النتيجة</div>
+        <div><h3 data-t="case.s4.h">نمو ×27 في قاعدة المستخدمين خلال 90 يومًا</h3>
+          <p data-t="case.s4.p">قاعدة المستخدمين نمت من 1,800 لحوالي 50,000 خلال أبريل ليونيو 2026 — نمو بمعدل ×27 خلال 90 يومًا، مع تفعيل أكثر من 2,000 فرع شريك.</p></div>
+      </div>
+    </div>
+
+    <div class="case-map-frame reveal">
+      <img src="images/territory-map-real.jpg" alt="خريطة توزيع مناطق العمل" data-alt-ar="خريطة توزيع مناطق العمل" data-alt-en="Territory work-area distribution map">
+    </div>
+  </div>
+</section>
+
 <!-- ============ VALU — AMBASSADOR PROGRAM ============ -->
 <section id="valu">
-  <div class="wrap">
+  <div class="wrap" id="recognition">
     <div class="section-head reveal">
       <span class="pin teal" data-t="valu.eyebrow">valU — EFG Hermes FinTech</span>
       <h2 data-t="valu.title">قيادة أكبر برنامج سفراء شبابي على مستوى الجمهورية</h2>
@@ -1611,6 +1977,39 @@ html[dir="rtl"] .skill-card li::before{inset-inline-start:auto;inset-inline-end:
 const translations = {
   ar: {
     "hero.eyebrow":"القاهرة، مصر — قيادة مبيعات",
+    "nav.home":"الرئيسية","nav.journey":"المسيرة","nav.projects":"المشاريع","nav.recognition":"التقدير","nav.volunteer":"التطوع","nav.skills":"المهارات","nav.cta":"لنتحدث",
+    "hero.cta3":"استعرض الخدمات",
+    "hero.svc1":"قيادة فرق مبيعات","hero.svc2":"تصميم مناطق عمل","hero.svc3":"برامج سفراء وتفعيل","hero.svc4":"تدريب وتطوير فرق",
+    "mv.eyebrow":"الرسالة والرؤية","mv.title":"ليه بعمل اللي بعمله",
+    "mv.mission.tag":"MISSION","mv.mission.h":"الرسالة",
+    "mv.mission.p":"أبني فرق مبيعات قادرة تحوّل أي استراتيجية لنمو حقيقي مقاس بالأرقام — من خلال أنظمة عمل واضحة، وقيادة تفهم اختلاف الناس بدل ما تفرض عليهم قالب واحد.",
+    "mv.vision.tag":"VISION","mv.vision.h":"الرؤية",
+    "mv.vision.p":"أبقى مرجع موثوق في بناء وتوسيع فرق المبيعات في السوق المصري — قائد يُطلب رأيه مش بس نتايجه، وتترك بصمة أنظمة تفضل شغالة حتى بعد ما يتغير الأشخاص.",
+    "believe.eyebrow":"ما أؤمن به",
+    "believe.quote":"مفيش موظف <span class=\"hl\">عاجز</span> عن أداء دوره كويس؛ أحيانًا هو محتاج بس التوجيه الصح، الدعم، والمحاسبة. القيادة مش مقاس واحد يناسب الكل — الناس بتفكر وبتتعلم وبتستجيب بطرق مختلفة. دور القائد إنه يفهم الفروق دي، يطلق إمكانيات كل شخص، ويميّز بين اللي بيسعى يوصل لأبعد من كده واللي مكتفي إنه يحقق المطلوب بس.",
+    "believe.attr":"— خالد وجدي",
+    "believe.i1.h":"لا يوجد موظف عاجز","believe.i1.p":"كل شخص قادر على الأداء الجيد لو حصل على التوجيه والدعم والمحاسبة الصح.",
+    "believe.i2.h":"القيادة مش مقاس واحد","believe.i2.p":"الناس بتفكر وبتتعلم وبتستجيب بطرق مختلفة، فطريقة التعامل لازم تختلف باختلافهم.",
+    "believe.i3.h":"اعرف مين بيسعى لأبعد","believe.i3.p":"دور القائد إنه يميّز بين اللي بيسعى يوصل لأبعد واللي مكتفي بتحقيق المطلوب بس.",
+    "work.eyebrow":"أسلوب العمل","work.title":"إطار عملي بيتكرر في كل دور قدته",
+    "work.s1.h":"فهم","work.s1.p":"السوق · العميل · الفريق",
+    "work.s2.h":"هيكلة","work.s2.p":"المناطق · الأدوار · المؤشرات",
+    "work.s3.h":"تنفيذ","work.s3.p":"الميداني · التليسيلز · الشراكات",
+    "work.s4.h":"قياس","work.s4.p":"الأداء · التحويل · الإيرادات",
+    "work.s5.h":"توسّع","work.s5.p":"الفريق · العمليات · السوق",
+    "case.eyebrow":"دراسة حالة مميزة","case.title":"نموذج التقسيم الجغرافي لمناطق المبيعات",
+    "case.sub":"إزاي حوّلت فريق مبيعات مبعثر جغرافيًا إلى نظام مناطق متوازن قابل للقياس، خلال أقل من 90 يوم.",
+    "case.meta1.l":"الدور","case.meta1.v":"Sales Manager",
+    "case.meta2.l":"النطاق","case.meta2.v":"القاهرة الكبرى، الجيزة، الإسكندرية",
+    "case.meta3.l":"النتيجة","case.meta3.v":"نمو ×27 خلال 90 يومًا",
+    "case.s1.label":"التحدي","case.s1.h":"فريق مبيعات بيتوسّع بسرعة من غير خريطة عمل واضحة",
+    "case.s1.p":"عند التعيين في مارس 2026، كان المطلوب بناء فريق مبيعات ميداني وتليسيلز من الصفر يغطي القاهرة الكبرى والإسكندرية. من غير تقسيم واضح للمسؤوليات الجغرافية، أي فريق بيكبر بالسرعة دي معرّض لتداخل الجهود وصعوبة قياس أداء كل منطقة بشكل مستقل.",
+    "case.s2.label":"الأسلوب","case.s2.h":"تصميم نظام مناطق حول نقاط مركزية",
+    "case.s2.p":"صمّمت تقسيمًا جغرافيًا (Territory Mapping) يقسّم القاهرة الكبرى والجيزة والإسكندرية إلى 11 منطقة عمل متوازنة، كل منطقة مبنية حول نقطة مركزية تغطي عدة أحياء مجاورة.",
+    "case.s3.label":"التنفيذ","case.s3.h":"بناء ثلاثة فرق تشتغل على نفس الخريطة",
+    "case.s3.p":"فريق ميداني لتفعيل الشركاء وتدريب الفروع، فريق تليسيلز لتفعيل العملاء غير النشطين، وبرنامج سفراء طلابي (200+ سفير) لاكتساب العملاء عبر الجامعات. كل فريق عارف منطقته ومسؤول عن نتيجتها.",
+    "case.s4.label":"النتيجة","case.s4.h":"نمو ×27 في قاعدة المستخدمين خلال 90 يومًا",
+    "case.s4.p":"قاعدة المستخدمين نمت من 1,800 لحوالي 50,000 خلال أبريل ليونيو 2026 — نمو بمعدل ×27 خلال 90 يومًا، مع تفعيل أكثر من 2,000 فرع شريك.",
     "hero.tagline":"قائد تطوير أعمال ومبيعات | توسيع الفرق والإيرادات ونمو العملاء",
     "hero.meta1":"Sales Manager @ Quick Discount App",
     "hero.meta2":"+10 سنوات خبرة",
@@ -1742,6 +2141,39 @@ const translations = {
   },
   en: {
     "hero.eyebrow":"Cairo, Egypt — Sales Leadership",
+    "nav.home":"Home","nav.journey":"Journey","nav.projects":"Projects","nav.recognition":"Recognition","nav.volunteer":"Volunteer","nav.skills":"Skills","nav.cta":"Let's Talk",
+    "hero.cta3":"View Services",
+    "hero.svc1":"Sales Team Leadership","hero.svc2":"Territory Design","hero.svc3":"Ambassador & Activation Programs","hero.svc4":"Team Training & Development",
+    "mv.eyebrow":"Mission & Vision","mv.title":"Why I do what I do",
+    "mv.mission.tag":"MISSION","mv.mission.h":"Mission",
+    "mv.mission.p":"I build sales teams capable of turning any strategy into growth measured in real numbers — through clear operating systems and leadership that understands people's differences instead of forcing one mold on everyone.",
+    "mv.vision.tag":"VISION","mv.vision.h":"Vision",
+    "mv.vision.p":"To become a trusted reference in building and scaling sales teams in the Egyptian market — a leader whose opinion is sought, not just their results, leaving behind systems that keep working even as people change.",
+    "believe.eyebrow":"What I Believe",
+    "believe.quote":"I believe no employee is <span class=\"hl\">incapable</span> of performing their role well; sometimes, they simply need the right direction, support, and accountability. Leadership is not one-size-fits-all — people think, learn, and respond differently. The leader's role is to understand those differences, unlock each person's potential, and distinguish between those who strive to go further and those who are content to simply meet expectations.",
+    "believe.attr":"— Khaled Wagdy",
+    "believe.i1.h":"No one is incapable","believe.i1.p":"Everyone can perform well with the right direction, support, and accountability.",
+    "believe.i2.h":"Leadership isn't one-size-fits-all","believe.i2.p":"People think, learn, and respond differently, so how you lead each person has to differ too.",
+    "believe.i3.h":"Know who's striving for more","believe.i3.p":"A leader's role is to distinguish between those who strive to go further and those content to simply meet expectations.",
+    "work.eyebrow":"How I Work","work.title":"A framework that repeats across every role I've led",
+    "work.s1.h":"Understand","work.s1.p":"Market · Customer · Team",
+    "work.s2.h":"Structure","work.s2.p":"Territories · Roles · KPIs",
+    "work.s3.h":"Execute","work.s3.p":"Field · Telesales · Partnerships",
+    "work.s4.h":"Measure","work.s4.p":"Performance · Conversion · Revenue",
+    "work.s5.h":"Scale","work.s5.p":"People · Process · Market",
+    "case.eyebrow":"Featured Case Study","case.title":"Geographic Sales Territory Model",
+    "case.sub":"How I turned a geographically scattered sales team into a balanced, measurable territory system in under 90 days.",
+    "case.meta1.l":"Role","case.meta1.v":"Sales Manager",
+    "case.meta2.l":"Scope","case.meta2.v":"Greater Cairo, Giza, Alexandria",
+    "case.meta3.l":"Outcome","case.meta3.v":"27x growth in 90 days",
+    "case.s1.label":"The Challenge","case.s1.h":"A sales team scaling fast with no clear territory map",
+    "case.s1.p":"Upon joining in March 2026, the task was building a field sales and telesales team from zero covering Greater Cairo and Alexandria. Without a clear division of geographic responsibility, a team scaling this fast risks overlapping effort and no way to measure each area's performance independently.",
+    "case.s2.label":"The Approach","case.s2.h":"Designing a territory system built around center points",
+    "case.s2.p":"I designed a geographic territory mapping system dividing Greater Cairo, Giza, and Alexandria into 11 balanced work areas, each built around a center point covering several neighboring districts.",
+    "case.s3.label":"The Execution","case.s3.h":"Building three teams operating on the same map",
+    "case.s3.p":"A Field Sales team for partner activation and branch training, a Telesales team for reactivating inactive customers, and a student ambassador program (200+ ambassadors) for university-based acquisition. Every team knows its territory and owns its outcome.",
+    "case.s4.label":"The Outcome","case.s4.h":"27x growth in the user base within 90 days",
+    "case.s4.p":"The user base grew from 1,800 to roughly 50,000 between April and June 2026 — 27x growth within 90 days, alongside activating 2,000+ partner branches.",
     "hero.tagline":"Sales & Business Development Leader | Scaling Teams, Revenue & Customer Growth",
     "hero.meta1":"Sales Manager @ Quick Discount App",
     "hero.meta2":"10+ Years Experience",
@@ -1883,7 +2315,7 @@ function setLang(lang){
   document.querySelectorAll('[data-t]').forEach(el=>{
     const key = el.getAttribute('data-t');
     if(translations[lang] && translations[lang][key] !== undefined){
-      el.textContent = translations[lang][key];
+      el.innerHTML = translations[lang][key];
     }
   });
 
@@ -1957,6 +2389,113 @@ const barObserver = new IntersectionObserver((entries)=>{
   });
 },{threshold:0.3});
 document.querySelectorAll('.growth-bar-fill').forEach(el=>barObserver.observe(el));
+
+/* ============================================================
+   V3 — LOADER
+   ============================================================ */
+window.addEventListener('load', ()=>{
+  setTimeout(()=>{
+    document.getElementById('loader').classList.add('done');
+  }, 500);
+});
+// Fallback in case load event already fired
+setTimeout(()=>{ document.getElementById('loader').classList.add('done'); }, 2200);
+
+/* ============================================================
+   V3 — SCROLL PROGRESS BAR
+   ============================================================ */
+const progressBar = document.getElementById('scroll-progress');
+function updateProgress(){
+  const h = document.documentElement;
+  const scrolled = h.scrollTop;
+  const height = h.scrollHeight - h.clientHeight;
+  const pct = height > 0 ? (scrolled / height) * 100 : 0;
+  progressBar.style.width = pct + '%';
+}
+window.addEventListener('scroll', updateProgress, {passive:true});
+updateProgress();
+
+/* ============================================================
+   V3 — CUSTOM CURSOR (desktop only)
+   ============================================================ */
+if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+  const dot = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  let mx=0,my=0,rx=0,ry=0;
+  window.addEventListener('mousemove', e=>{
+    mx=e.clientX; my=e.clientY;
+    dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%,-50%)`;
+  });
+  function ringLoop(){
+    rx += (mx-rx)*0.18; ry += (my-ry)*0.18;
+    ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%)`;
+    requestAnimationFrame(ringLoop);
+  }
+  ringLoop();
+  document.querySelectorAll('a, button, .g-item, .ev-item, .cert-card, .work-step, .t-zone, .believe-item').forEach(el=>{
+    el.addEventListener('mouseenter', ()=>ring.classList.add('grow'));
+    el.addEventListener('mouseleave', ()=>ring.classList.remove('grow'));
+  });
+}
+
+/* ============================================================
+   V3 — MAGNETIC BUTTONS
+   ============================================================ */
+if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+  document.querySelectorAll('.magnetic').forEach(btn=>{
+    btn.addEventListener('mousemove', e=>{
+      const r = btn.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width/2;
+      const y = e.clientY - r.top - r.height/2;
+      btn.style.transform = `translate(${x*0.25}px, ${y*0.35}px)`;
+    });
+    btn.addEventListener('mouseleave', ()=>{ btn.style.transform = 'translate(0,0)'; });
+  });
+}
+
+/* ============================================================
+   V3 — NAVBAR: scrolled state + active section highlighting
+   ============================================================ */
+const siteNav = document.getElementById('site-nav');
+const navLinks = document.querySelectorAll('.nav-links a');
+const navSections = ['hero','journey','valu','recognition','redcrescent','skills']
+  .map(id=>document.getElementById(id)).filter(Boolean);
+
+function onNavScroll(){
+  siteNav.classList.toggle('scrolled', window.scrollY > 60);
+
+  let current = navSections[0];
+  const scrollPos = window.scrollY + window.innerHeight * 0.35;
+  navSections.forEach(sec=>{
+    const top = sec.getBoundingClientRect().top + window.scrollY;
+    if(top <= scrollPos) current = sec;
+  });
+  navLinks.forEach(link=>{
+    link.classList.toggle('active', link.getAttribute('data-section') === current.id);
+  });
+
+  document.getElementById('back-to-top').classList.toggle('show', window.scrollY > 900);
+}
+window.addEventListener('scroll', onNavScroll, {passive:true});
+onNavScroll();
+
+document.getElementById('back-to-top').addEventListener('click', ()=>{
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+/* ============================================================
+   V3 — MOBILE MENU
+   ============================================================ */
+const burgerBtn = document.getElementById('burger-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+const mobileMenuClose = document.getElementById('mobile-menu-close');
+if(burgerBtn){
+  burgerBtn.addEventListener('click', ()=> mobileMenu.classList.add('open'));
+  mobileMenuClose.addEventListener('click', ()=> mobileMenu.classList.remove('open'));
+  mobileMenu.querySelectorAll('a').forEach(a=>{
+    a.addEventListener('click', ()=> mobileMenu.classList.remove('open'));
+  });
+}
 </script>
 </body>
 </html>
