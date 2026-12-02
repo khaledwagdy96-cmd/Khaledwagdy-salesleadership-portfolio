@@ -142,6 +142,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
 section{
   position:relative;
   padding-block:clamp(60px, 10vw, 120px);
+  scroll-margin-top:84px;
 }
 /* Soft gradient bridges between adjacent sections carry a hint of the
    next section's accent color, so transitions never feel abrupt. */
@@ -734,6 +735,7 @@ html[dir="rtl"] .tl-desc ul{padding-inline-start:0;padding-inline-end:18px;}
   transition:all 0.3s ease;
 }
 .g-item:hover .g-cap{opacity:1;transform:translateY(0);}
+@media (hover:none){.g-item .g-cap{opacity:1;transform:none;}}
 
 /* ============ CERTIFICATES ROW ============ */
 .cert-row{
@@ -1249,13 +1251,39 @@ html[dir="rtl"] .skill-card li::before{inset-inline-start:auto;inset-inline-end:
 
 /* ---- How I Work ---- */
 .work-grid{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
-@media (max-width:900px){.work-grid{grid-template-columns:repeat(2,1fr);}}
-@media (max-width:520px){.work-grid{grid-template-columns:1fr;}}
-.work-step{padding:30px 20px;border-inline-end:1px solid var(--line);transition:background 0.3s ease;}
-.work-step:hover{background:var(--paper-dim);}
-.work-step-num{font-family:var(--f-mono);font-size:12px;color:var(--green);}
+.work-step{position:relative;padding:34px 22px 30px;border-inline-end:1px solid var(--line);opacity:0;transition:background 0.35s ease;}
+.work-step:last-child{border-inline-end:none;}
+.work-step::before{content:'';position:absolute;top:0;inset-inline-start:0;width:100%;height:3px;background:linear-gradient(90deg,var(--green),var(--gold));transform:scaleX(0);transform-origin:0 50%;transition:transform 0.6s var(--ease);}
+[dir="rtl"] .work-step::before{transform-origin:100% 50%;}
+.work-grid.in .work-step{animation:workStepIn 0.7s var(--ease) forwards;}
+.work-grid.in .work-step:nth-child(2){animation-delay:0.12s;}
+.work-grid.in .work-step:nth-child(3){animation-delay:0.24s;}
+.work-grid.in .work-step:nth-child(4){animation-delay:0.36s;}
+.work-grid.in .work-step:nth-child(5){animation-delay:0.48s;}
+@keyframes workStepIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+.work-step:hover,.work-step.active{background:var(--paper-dim);}
+.work-step:hover::before,.work-step.active::before{transform:scaleX(1);}
+.work-step.active .work-step-num{color:var(--gold);}
+.work-step-num{font-family:var(--f-mono);font-size:12px;color:var(--green);transition:color 0.35s ease;}
 .work-step h4{font-family:var(--f-display);font-weight:800;font-size:18px;margin-top:12px;}
 .work-step p{margin-top:8px;font-size:13px;color:var(--steel);line-height:1.6;}
+@media (max-width:900px){
+  .work-grid{grid-template-columns:repeat(2,1fr);}
+  .work-step:nth-child(2n){border-inline-end:none;}
+  .work-step:last-child{grid-column:span 2;}
+}
+@media (max-width:520px){
+  .work-grid{display:block;border:none;padding-block:6px;}
+  .work-step{display:grid;grid-template-columns:46px 1fr;column-gap:16px;align-items:center;padding:16px 0;border-inline-end:none;}
+  .work-step::before{top:0;bottom:0;inset-inline-start:22px;width:2px;height:auto;background:var(--line);transform:none;transition:none;}
+  .work-step:first-child::before{top:50%;}
+  .work-step:last-child::before{bottom:50%;}
+  .work-step:hover,.work-step.active{background:none;}
+  .work-step-num{grid-row:span 2;width:46px;height:46px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;position:relative;z-index:1;transition:background 0.35s ease,color 0.35s ease,border-color 0.35s ease,box-shadow 0.35s ease;}
+  .work-step.active .work-step-num{background:var(--ink);color:var(--gold);border-color:var(--ink);box-shadow:0 0 0 6px rgba(27,107,92,0.14);}
+  .work-step h4{margin-top:0;font-size:16px;}
+  .work-step p{margin-top:3px;font-size:12.5px;}
+}
 
 /* ---- Case Study ---- */
 .case-sec{background:var(--paper-dim);}
@@ -1284,16 +1312,24 @@ html[dir="rtl"] .skill-card li::before{inset-inline-start:auto;inset-inline-end:
 .mba-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.7s cubic-bezier(.2,.8,.2,1);}
 .mba-item:hover img{transform:scale(1.05);}
 .mba-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;background:linear-gradient(0deg,rgba(20,24,31,0.82),transparent);color:#fff;font-family:var(--f-mono);font-size:11.5px;letter-spacing:0.03em;}
-.mba-a{grid-column:span 8;height:460px;}
-.mba-a img{object-position:center 22%;}
-.mba-b{grid-column:span 4;height:460px;}
-.mba-b img{object-position:center 18%;}
-.mba-c,.mba-d,.mba-e{grid-column:span 4;height:300px;}
-.mba-f{grid-column:span 5;height:340px;}
-.mba-g{grid-column:span 7;height:340px;}
+.mba-feature{position:relative;overflow:hidden;border-radius:16px;background:var(--paper-dim);margin:0 0 14px;height:560px;box-shadow:0 28px 70px -28px rgba(20,24,31,0.4);}
+.mba-feature img{width:100%;height:100%;object-fit:cover;object-position:center 32%;transition:transform 0.8s cubic-bezier(.2,.8,.2,1);}
+.mba-feature:hover img{transform:scale(1.03);}
+.mba-feature figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 24px 18px;background:linear-gradient(0deg,rgba(20,24,31,0.85),transparent);color:#fff;font-family:var(--f-mono);font-size:12.5px;letter-spacing:0.04em;}
+.mba-a{grid-column:span 7;height:320px;}
+.mba-a img{object-position:center 30%;}
+.mba-b{grid-column:span 5;height:320px;}
+.mba-b img{object-position:center 22%;}
+.mba-c,.mba-d,.mba-e{grid-column:span 4;height:280px;}
+.mba-c img{object-position:center 30%;}
+.mba-d img{object-position:center 22%;}
+.mba-f{grid-column:span 12;height:400px;}
+.mba-f img{object-position:center 42%;}
 @media (max-width:760px){
-  .mba-item{grid-column:span 12 !important;height:280px !important;}
-  .mba-b{height:440px !important;}
+  .mba-feature{height:auto;aspect-ratio:4/3;}
+  .mba-item{height:auto !important;aspect-ratio:4/3;}
+  .mba-a,.mba-f{grid-column:span 12 !important;aspect-ratio:16/10;}
+  .mba-b,.mba-c,.mba-d,.mba-e{grid-column:span 6 !important;}
 }
 /* ============ QD EVENT: CAIRO UNIVERSITY ============ */
 .qd-event .qd-role{
@@ -1988,8 +2024,6 @@ html[dir="rtl"] .skill-card li::before{inset-inline-start:auto;inset-inline-end:
   </div>
 </section>
 
-</main>
-
 <!-- ============ SKILLS & EDUCATION ============ -->
 <!-- ============ MBA GRADUATION ============ -->
 <section class="mba-sec" id="mba">
@@ -2004,14 +2038,17 @@ html[dir="rtl"] .skill-card li::before{inset-inline-start:auto;inset-inline-end:
       <div class="mba-fact"><div class="l" data-t="mba.f2.l">University</div><div class="v" data-t="mba.f2.v">Capital University — Faculty of Commerce &amp; Business Administration</div></div>
       <div class="mba-fact"><div class="l" data-t="mba.f3.l">Graduated</div><div class="v" data-t="mba.f3.v">2026</div></div>
     </div>
+    <figure class="mba-feature reveal">
+      <img src="mba-presentation.jpg" alt="Receiving the Certificate of Achievement and commemorative shield, alongside university professors" data-alt-ar="استلام شهادة الإنجاز ودرع التكريم مع قيادات الجامعة" data-alt-en="Receiving the Certificate of Achievement and commemorative shield, alongside university professors" loading="lazy">
+      <figcaption data-t="mba.c1">Receiving the Certificate of Achievement and commemorative shield</figcaption>
+    </figure>
     <div class="mba-grid">
-      <figure class="mba-item mba-a reveal"><img src="mba-presentation.jpg" alt="Receiving the Certificate of Achievement and commemorative shield" data-alt-ar="استلام شهادة الإنجاز ودرع التكريم" data-alt-en="Receiving the Certificate of Achievement and commemorative shield" loading="lazy"><figcaption data-t="mba.c1">Receiving the Certificate of Achievement and commemorative shield</figcaption></figure>
-      <figure class="mba-item mba-b reveal"><img src="mba-portrait.jpg" alt="Graduation portrait, Class of 2026" data-alt-ar="صورة التخرج، دفعة 2026" data-alt-en="Graduation portrait, Class of 2026" loading="lazy"><figcaption data-t="mba.c2">Class of 2026</figcaption></figure>
-      <figure class="mba-item mba-c reveal"><img src="mba-stage.jpg" alt="On stage at the graduation ceremony" data-alt-ar="على المسرح في حفل التخرج" data-alt-en="On stage at the graduation ceremony" loading="lazy"><figcaption data-t="mba.c3">On stage</figcaption></figure>
-      <figure class="mba-item mba-d reveal"><img src="mba-podium.jpg" alt="At the podium during the ceremony" data-alt-ar="على المنصة أثناء الحفل" data-alt-en="At the podium during the ceremony" loading="lazy"><figcaption data-t="mba.c4">At the podium</figcaption></figure>
-      <figure class="mba-item mba-e reveal"><img src="mba-moment.jpg" alt="A moment on stage with university officials" data-alt-ar="لحظة على المسرح مع قيادات الجامعة" data-alt-en="A moment on stage with university officials" loading="lazy"><figcaption data-t="mba.c5">A moment on stage</figcaption></figure>
-      <figure class="mba-item mba-f reveal"><img src="mba-certificate.jpg" alt="MBA Certificate of Achievement and commemorative shield" data-alt-ar="شهادة الإنجاز ودرع التكريم" data-alt-en="MBA Certificate of Achievement and commemorative shield" loading="lazy"><figcaption data-t="mba.c6">Certificate of Achievement &amp; commemorative shield</figcaption></figure>
-      <figure class="mba-item mba-g reveal"><img src="mba-cohort.jpg" alt="With fellow graduates, Graduate Studies MBA | DBA" data-alt-ar="مع زملاء الدفعة، الدراسات العليا MBA | DBA" data-alt-en="With fellow graduates, Graduate Studies MBA | DBA" loading="lazy"><figcaption data-t="mba.c7">With fellow graduates — Graduate Studies, MBA | DBA</figcaption></figure>
+      <figure class="mba-item mba-a reveal"><img src="mba-moment.jpg" alt="A moment on stage with university officials" data-alt-ar="لحظة على المسرح مع قيادات الجامعة" data-alt-en="A moment on stage with university officials" loading="lazy"><figcaption data-t="mba.c5">A moment on stage</figcaption></figure>
+      <figure class="mba-item mba-b reveal"><img src="mba-stage.jpg" alt="On stage at the graduation ceremony" data-alt-ar="على المسرح في حفل التخرج" data-alt-en="On stage at the graduation ceremony" loading="lazy"><figcaption data-t="mba.c3">On stage</figcaption></figure>
+      <figure class="mba-item mba-c reveal"><img src="mba-podium.jpg" alt="At the podium during the ceremony" data-alt-ar="على المنصة أثناء الحفل" data-alt-en="At the podium during the ceremony" loading="lazy"><figcaption data-t="mba.c4">At the podium</figcaption></figure>
+      <figure class="mba-item mba-d reveal"><img src="mba-portrait.jpg" alt="Graduation portrait, Class of 2026" data-alt-ar="صورة التخرج، دفعة 2026" data-alt-en="Graduation portrait, Class of 2026" loading="lazy"><figcaption data-t="mba.c2">Class of 2026</figcaption></figure>
+      <figure class="mba-item mba-e reveal"><img src="mba-certificate.jpg" alt="MBA Certificate of Achievement and commemorative shield" data-alt-ar="شهادة الإنجاز ودرع التكريم" data-alt-en="MBA Certificate of Achievement and commemorative shield" loading="lazy"><figcaption data-t="mba.c6">Certificate of Achievement &amp; commemorative shield</figcaption></figure>
+      <figure class="mba-item mba-f reveal"><img src="mba-cohort.jpg" alt="With fellow graduates, Graduate Studies MBA | DBA" data-alt-ar="مع زملاء الدفعة، الدراسات العليا MBA | DBA" data-alt-en="With fellow graduates, Graduate Studies MBA | DBA" loading="lazy"><figcaption data-t="mba.c7">With fellow graduates — Graduate Studies, MBA | DBA</figcaption></figure>
     </div>
   </div>
 </section>
@@ -2080,6 +2117,8 @@ html[dir="rtl"] .skill-card li::before{inset-inline-start:auto;inset-inline-end:
     </div>
   </div>
 </section>
+
+</main>
 
 <!-- ============ CTA / FOOTER ============ -->
 <footer id="site-footer">
@@ -2517,6 +2556,22 @@ const revealObserver = new IntersectionObserver((entries)=>{
 },{threshold:0.12, rootMargin:'0px 0px -60px 0px'});
 document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
 
+/* How-I-work: auto-cycling active step, paused on hover, skipped for reduced motion */
+(function(){
+  const grid=document.querySelector('.work-grid');
+  if(!grid) return;
+  const steps=[...grid.querySelectorAll('.work-step')];
+  if(steps.length<2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let i=0,timer=null;
+  const cycle=()=>{steps.forEach((s,k)=>s.classList.toggle('active',k===i));i=(i+1)%steps.length;};
+  const start=()=>{if(timer)return;cycle();timer=setInterval(cycle,2400);};
+  const stop=()=>{clearInterval(timer);timer=null;};
+  grid.addEventListener('pointerenter',stop);
+  grid.addEventListener('pointerleave',start);
+  document.addEventListener('visibilitychange',()=>{document.hidden?stop():start();});
+  start();
+})();
+
 /* ============================================================
    COUNTER ANIMATION
    ============================================================ */
@@ -2603,7 +2658,7 @@ if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){
     requestAnimationFrame(ringLoop);
   }
   ringLoop();
-  document.querySelectorAll('a, button, .g-item, .ev-item, .cert-card, .work-step, .t-zone, .believe-item').forEach(el=>{
+  document.querySelectorAll('a, button, .g-item, .ev-item, .cert-card, .work-step, .t-zone, .believe-item, .mba-item, .mba-feature').forEach(el=>{
     el.addEventListener('mouseenter', ()=>ring.classList.add('grow'));
     el.addEventListener('mouseleave', ()=>ring.classList.remove('grow'));
   });
