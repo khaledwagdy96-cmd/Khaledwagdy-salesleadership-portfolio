@@ -1,0 +1,2571 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khaled Wagdy — Sales Leadership Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ink:#14181F;
+  --ink-soft:#232830;
+  --paper:#F7F4EE;
+  --paper-dim:#EDE8DD;
+  --line:rgba(20,24,31,0.09);
+  --line-dark:rgba(247,245,240,0.12);
+  --steel:#5B6470;
+  --steel-light:#8b93a0;
+
+  /* Core identity — used for global chrome (hero, nav, footer) */
+  --gold:#B8863B;
+  --gold-soft:#d4a557;
+  --green:#1B6B5C;
+  --green-soft:#2a8a76;
+  --red:#C1272D;
+  --red-dim:#8f1d22;
+
+  /* valU — extracted from actual certificate print + event signage */
+  --valu-teal:#2E7C8C;
+  --valu-teal-soft:#3E9DB3;
+  --valu-orange:#DF5014;
+  --valu-orange-soft:#f0784a;
+
+  /* Egyptian Red Crescent — extracted from official logo */
+  --rc-red:#E92028;
+  --rc-red-dim:#a11319;
+
+  /* Quick Discount — official brand colors supplied */
+  --qd-red:#DA1D43;
+  --qd-red-dark:#741226;
+
+  --f-display:'Tajawal', 'IBM Plex Sans', sans-serif;
+  --f-body:'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif;
+  --f-mono:'JetBrains Mono', monospace;
+
+  --container: 1180px;
+  --pad: clamp(20px, 5vw, 64px);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --ease: cubic-bezier(.22,.8,.28,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+html[dir="rtl"] body{font-family:var(--f-body);}
+html[dir="ltr"] body{font-family:'IBM Plex Sans', sans-serif;}
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+
+::selection{background:var(--gold);color:var(--ink);}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}
+}
+
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+
+.wrap{max-width:var(--container);margin:0 auto;padding-inline:var(--pad);}
+
+/* ============ LANG TOGGLE ============ */
+.lang-toggle{
+  position:fixed;
+  top:78px;
+  inset-inline-end:24px;
+  z-index:260;
+  display:flex;
+  background:var(--ink);
+  border-radius:999px;
+  padding:4px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.25);
+}
+.lang-toggle button{
+  padding:8px 16px;
+  border-radius:999px;
+  font-family:var(--f-mono);
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:0.05em;
+  color:var(--paper-dim);
+  transition:all 0.25s ease;
+}
+.lang-toggle button.active{
+  background:var(--gold);
+  color:var(--ink);
+}
+
+/* ============ EYEBROW / PIN MOTIF ============ */
+.pin{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--f-mono);
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--green);
+}
+.pin::before{
+  content:'';
+  width:8px;height:8px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 0 3px rgba(27,107,92,0.2);
+  flex-shrink:0;
+}
+.pin.red::before{background:var(--red);box-shadow:0 0 0 3px rgba(193,39,45,0.2);}
+.pin.red{color:var(--red);}
+.pin.gold::before{background:var(--gold);box-shadow:0 0 0 3px rgba(184,134,59,0.2);}
+.pin.gold{color:var(--gold-soft);}
+.pin.teal::before{background:var(--valu-teal);box-shadow:0 0 0 3px rgba(46,124,140,0.2);}
+.pin.teal{color:var(--valu-teal);}
+.pin.rc::before{background:var(--rc-red);box-shadow:0 0 0 3px rgba(233,32,40,0.18);}
+.pin.rc{color:var(--rc-red);}
+.pin.qd::before{background:var(--gold-soft);box-shadow:0 0 0 3px rgba(212,165,87,0.2);}
+.pin.qd{color:var(--gold-soft);}
+
+/* ============ SECTION BASE ============ */
+section{
+  position:relative;
+  padding-block:clamp(60px, 10vw, 120px);
+}
+/* Soft gradient bridges between adjacent sections carry a hint of the
+   next section's accent color, so transitions never feel abrupt. */
+.bridge-to-valu{
+  background:linear-gradient(180deg, var(--paper) 0%, rgba(46,124,140,0.05) 100%);
+}
+.bridge-to-rc{
+  background:linear-gradient(180deg, var(--paper) 0%, rgba(233,32,40,0.04) 100%);
+}
+.section-head{
+  max-width:720px;
+  margin-bottom:clamp(40px,6vw,64px);
+}
+.section-head h2{
+  font-family:var(--f-display);
+  font-weight:800;
+  font-size:clamp(28px,4.5vw,46px);
+  line-height:1.15;
+  margin-top:12px;
+  letter-spacing:-0.01em;
+}
+.section-head p{
+  margin-top:16px;
+  font-size:17px;
+  color:var(--steel);
+  max-width:600px;
+  line-height:1.65;
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal-stagger.in{transition-delay:calc(var(--i, 0) * 60ms);}
+
+/* ============ HERO ============ */
+.hero{
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  background:var(--ink);
+  color:var(--paper);
+  position:relative;
+  overflow:hidden;
+  padding-block:100px;
+}
+.hero::before{
+  /* subtle map-grid texture */
+  content:'';
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(var(--line-dark) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-dark) 1px, transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 40%, black 0%, transparent 75%);
+  opacity:0.7;
+}
+.hero-inner{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:1.3fr 0.9fr;
+  gap:clamp(32px,6vw,80px);
+  align-items:center;
+  width:100%;
+  max-width:var(--container);
+  margin:0 auto;
+  padding-inline:var(--pad);
+}
+@media (max-width:860px){
+  .hero-inner{grid-template-columns:1fr;text-align:center;}
+  .hero-photo-col{order:-1;}
+}
+.hero-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--f-mono);
+  font-size:13px;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--gold-soft);
+  margin-bottom:20px;
+}
+.hero-eyebrow::before{
+  content:'';
+  width:8px;height:8px;
+  border-radius:50%;
+  background:var(--gold);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(184,134,59,0.5);}
+  50%{box-shadow:0 0 0 6px rgba(184,134,59,0);}
+}
+.hero h1{
+  font-family:var(--f-display);
+  font-weight:900;
+  font-size:clamp(38px,6.2vw,74px);
+  line-height:1.05;
+  letter-spacing:-0.01em;
+}
+.hero h1 .accent{color:var(--gold-soft);}
+.hero-tagline{
+  font-family:var(--f-display);
+  font-weight:500;
+  font-size:clamp(17px,2.2vw,24px);
+  color:var(--paper-dim);
+  margin-top:20px;
+  max-width:520px;
+  line-height:1.5;
+}
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:28px;
+}
+.hero-meta span{
+  font-family:var(--f-mono);
+  font-size:12px;
+  letter-spacing:0.04em;
+  color:var(--steel-light);
+  border:1px solid var(--line-dark);
+  border-radius:999px;
+  padding:6px 14px;
+}
+.hero-cta{
+  display:flex;
+  gap:14px;
+  margin-top:36px;
+  flex-wrap:wrap;
+}
+@media (max-width:860px){.hero-cta{justify-content:center;}}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:14px 26px;
+  border-radius:8px;
+  font-weight:700;
+  font-size:15px;
+  transition:transform 0.25s ease, box-shadow 0.25s ease;
+}
+.btn-primary{
+  background:var(--gold);
+  color:var(--ink);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(184,134,59,0.3);}
+.btn-ghost{
+  border:1px solid var(--line-dark);
+  color:var(--paper);
+}
+.btn-ghost:hover{background:rgba(247,245,240,0.06);transform:translateY(-2px);}
+
+.hero-photo-col{
+  display:flex;
+  justify-content:center;
+}
+.hero-photo-frame{
+  position:relative;
+  width:min(320px, 80vw);
+  aspect-ratio:4/5;
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid var(--line-dark);
+  box-shadow:0 30px 60px -20px rgba(0,0,0,0.5);
+}
+.hero-photo-frame img{
+  width:100%;height:100%;object-fit:cover;
+}
+.hero-photo-frame::after{
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(180deg, transparent 60%, rgba(20,24,31,0.55) 100%);
+}
+.hero-photo-tag{
+  position:absolute;
+  bottom:16px;
+  inset-inline-start:16px;
+  z-index:3;
+  font-family:var(--f-mono);
+  font-size:11px;
+  color:var(--paper);
+  background:rgba(20,24,31,0.6);
+  backdrop-filter:blur(6px);
+  padding:6px 12px;
+  border-radius:999px;
+  border:1px solid var(--line-dark);
+}
+
+.scroll-cue{
+  position:absolute;
+  bottom:28px;
+  inset-inline-start:50%;
+  transform:translateX(-50%);
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  font-family:var(--f-mono);
+  font-size:10px;
+  letter-spacing:0.1em;
+  color:var(--steel-light);
+  opacity:0.7;
+}
+.scroll-cue .line{
+  width:1px;height:30px;
+  background:linear-gradient(var(--gold), transparent);
+  animation:scrollcue 1.8s infinite;
+}
+@keyframes scrollcue{
+  0%{opacity:0;transform:scaleY(0);transform-origin:top;}
+  50%{opacity:1;transform:scaleY(1);transform-origin:top;}
+  100%{opacity:0;transform:scaleY(1);transform-origin:bottom;}
+}
+
+/* ============ IMPACT STRIP ============ */
+.impact{
+  background:var(--ink-soft);
+  color:var(--paper);
+  padding-block:clamp(48px,7vw,72px);
+  border-block:1px solid var(--line-dark);
+}
+.impact-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:24px;
+}
+@media (max-width:940px){.impact-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:520px){.impact-grid{grid-template-columns:1fr;}}
+.impact-item{
+  text-align:center;
+  padding-inline:12px;
+  border-inline-end:1px solid var(--line-dark);
+}
+.impact-grid .impact-item:last-child{border-inline-end:none;}
+@media (max-width:940px){
+  .impact-item:nth-child(2n){border-inline-end:none;}
+}
+@media (max-width:520px){
+  .impact-item{border-inline-end:none !important;border-bottom:1px solid var(--line-dark);padding-block:16px;}
+  .impact-item:last-child{border-bottom:none;}
+}
+.impact-num{
+  font-family:var(--f-display);
+  font-weight:900;
+  font-size:clamp(30px,4vw,44px);
+  color:var(--gold-soft);
+  line-height:1;
+  direction:ltr;
+  display:inline-block;
+}
+.impact-label{
+  margin-top:10px;
+  font-size:13px;
+  color:var(--steel-light);
+  line-height:1.4;
+}
+
+/* ============ TIMELINE ============ */
+.timeline{
+  position:relative;
+}
+.timeline-track{
+  position:relative;
+  padding-inline-start:32px;
+}
+html[dir="rtl"] .timeline-track{padding-inline-start:0;padding-inline-end:32px;}
+.timeline-track::before{
+  content:'';
+  position:absolute;
+  top:0;bottom:0;
+  inset-inline-start:0;
+  width:2px;
+  background:linear-gradient(180deg, var(--green) 0%, var(--line) 100%);
+}
+.tl-item{
+  position:relative;
+  padding-bottom:52px;
+  padding-inline-end:8px;
+  border-radius:var(--radius-md);
+  transition:background 0.35s ease;
+}
+.tl-item:last-child{padding-bottom:0;}
+.tl-item:hover{background:rgba(27,107,92,0.035);}
+.tl-item.current:hover{background:rgba(184,134,59,0.04);}
+.tl-dot{
+  position:absolute;
+  top:6px;
+  inset-inline-start:-37px;
+  width:12px;height:12px;
+  border-radius:50%;
+  background:var(--paper);
+  border:2px solid var(--green);
+  transition:transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.tl-item:hover .tl-dot{transform:scale(1.35);}
+html[dir="rtl"] .tl-dot{inset-inline-start:auto;inset-inline-end:-37px;}
+.tl-item.current .tl-dot{
+  background:var(--gold);
+  border-color:var(--gold);
+  box-shadow:0 0 0 5px rgba(184,134,59,0.18);
+}
+.tl-date{
+  font-family:var(--f-mono);
+  font-size:12px;
+  color:var(--green);
+  letter-spacing:0.05em;
+  font-weight:600;
+}
+.tl-item.current .tl-date{color:var(--gold-soft);}
+.tl-role{
+  font-family:var(--f-display);
+  font-weight:800;
+  font-size:clamp(19px,2.6vw,25px);
+  margin-top:6px;
+}
+.tl-org{
+  font-size:14px;
+  color:var(--steel);
+  margin-top:2px;
+  font-weight:500;
+}
+.tl-desc{
+  margin-top:14px;
+  max-width:640px;
+  color:var(--ink-soft);
+  font-size:15px;
+}
+.tl-desc ul{
+  margin-top:8px;
+  padding-inline-start:18px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+html[dir="rtl"] .tl-desc ul{padding-inline-start:0;padding-inline-end:18px;}
+.tl-badge{
+  display:inline-block;
+  margin-top:14px;
+  font-family:var(--f-mono);
+  font-size:11px;
+  background:rgba(27,107,92,0.1);
+  color:var(--green);
+  padding:5px 12px;
+  border-radius:999px;
+  font-weight:600;
+}
+.tl-item.current .tl-badge{background:rgba(184,134,59,0.12);color:var(--gold);}
+
+/* ============ QUICK DISCOUNT / TERRITORY ============ */
+.qd-section{
+  background:var(--ink);
+  color:var(--paper);
+  position:relative;
+}
+.qd-section::before{
+  /* subtle brand-red glow ties the section to Quick Discount's real identity */
+  content:'';
+  position:absolute;
+  top:0;inset-inline-end:0;
+  width:50%;height:100%;
+  background:radial-gradient(ellipse 60% 50% at 100% 0%, rgba(218,29,67,0.12), transparent 70%);
+  pointer-events:none;
+}
+.qd-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:56px;
+  align-items:start;
+  position:relative;
+  z-index:1;
+}
+@media (max-width:900px){.qd-grid{grid-template-columns:1fr;}}
+
+.qd-stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin-top:32px;
+}
+.qd-stat{
+  border:1px solid var(--line-dark);
+  border-radius:var(--radius-sm);
+  padding:20px;
+  transition:border-color 0.3s ease, transform 0.3s ease;
+}
+.qd-stat:hover{border-color:rgba(218,29,67,0.4);transform:translateY(-2px);}
+.qd-stat .n{
+  font-family:var(--f-display);
+  font-weight:900;
+  font-size:32px;
+  color:var(--qd-red);
+  direction:ltr;
+}
+.qd-stat .l{
+  font-size:13px;
+  color:var(--steel-light);
+  margin-top:6px;
+}
+
+.territory-map-pro{
+  position:relative;
+  background:var(--ink-soft);
+  border-radius:var(--radius-lg);
+  border:1px solid var(--line-dark);
+  padding:20px;
+  overflow:visible;
+}
+.territory-map-img{
+  padding:10px;
+  overflow:hidden;
+}
+.territory-map-img img{
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:calc(var(--radius-lg) - 6px);
+  transition:transform 0.6s var(--ease), filter 0.6s ease;
+  cursor:zoom-in;
+}
+.territory-map-img:hover img, .territory-map-img:focus-within img{
+  transform:scale(1.06);
+  filter:brightness(1.05) saturate(1.1);
+}
+.t-zone{
+  cursor:pointer;
+  transition:transform 0.35s var(--ease);
+  transform-box:fill-box;
+  transform-origin:center;
+}
+.t-zone path{transition:fill-opacity 0.3s ease, filter 0.3s ease;}
+.t-zone circle{transition:r 0.3s var(--ease), fill 0.3s ease;}
+.t-zone .t-label{opacity:0;transition:opacity 0.3s ease;pointer-events:none;}
+.t-zone:hover, .t-zone:focus{transform:scale(1.12);outline:none;}
+.t-zone:hover path, .t-zone:focus path{fill-opacity:1 !important;filter:url(#tGlow);}
+.t-zone:hover circle, .t-zone:focus circle{r:14;fill:var(--qd-red);}
+.t-zone:hover .t-label, .t-zone:focus .t-label{opacity:1;}
+.territory-caption{
+  margin-top:18px;
+  font-family:var(--f-mono);
+  font-size:12px;
+  color:var(--steel-light);
+  text-align:center;
+}
+
+/* ============ QD PILLARS ============ */
+.qd-pillars{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+@media (max-width:860px){.qd-pillars{grid-template-columns:1fr;}}
+.qd-pillar{
+  background:var(--ink-soft);
+  border:1px solid var(--line-dark);
+  border-radius:var(--radius-md);
+  padding:26px;
+  position:relative;
+  overflow:hidden;
+  transition:transform 0.35s var(--ease), border-color 0.35s ease;
+}
+.qd-pillar::before{
+  content:'';
+  position:absolute;
+  top:0;inset-inline-start:0;right:0;
+  height:3px;
+  background:linear-gradient(90deg, var(--qd-red-dark), var(--qd-red));
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform 0.4s var(--ease);
+}
+.qd-pillar:hover{transform:translateY(-5px);border-color:rgba(218,29,67,0.35);}
+.qd-pillar:hover::before{transform:scaleX(1);}
+.qd-pillar-stat{
+  font-family:var(--f-display);
+  font-weight:900;
+  font-size:36px;
+  color:var(--qd-red);
+  direction:ltr;
+}
+.qd-pillar-icon{font-family:var(--f-display);font-weight:900;font-size:28px;letter-spacing:0.02em;display:inline-block;direction:ltr;}
+.qd-pillar-label{
+  font-family:var(--f-mono);
+  font-size:11px;
+  color:var(--steel-light);
+  margin-top:2px;
+  letter-spacing:0.04em;
+}
+.qd-pillar h4{
+  font-family:var(--f-display);
+  font-weight:800;
+  font-size:18px;
+  color:var(--paper);
+  margin-top:16px;
+}
+.qd-pillar p{
+  font-size:13.5px;
+  color:var(--steel-light);
+  margin-top:10px;
+  line-height:1.6;
+}
+.qd-pillar-tag{
+  margin-top:14px;
+  font-family:var(--f-mono);
+  font-size:11px;
+  color:var(--qd-red);
+  background:rgba(218,29,67,0.1);
+  border-radius:8px;
+  padding:8px 12px;
+  line-height:1.5;
+}
+
+.growth-bar-wrap{
+  margin-top:36px;
+}
+.growth-bar-label{
+  display:flex;
+  justify-content:space-between;
+  font-family:var(--f-mono);
+  font-size:12px;
+  color:var(--steel-light);
+  margin-bottom:8px;
+}
+.growth-bar{
+  height:10px;
+  background:rgba(247,245,240,0.08);
+  border-radius:999px;
+  overflow:hidden;
+}
+.growth-bar-fill{
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg, var(--qd-red-dark), var(--qd-red));
+  width:0%;
+  transition:width 1.6s var(--ease);
+}
+.growth-delta{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  margin-top:10px;
+  font-family:var(--f-mono);
+  font-size:12px;
+  color:#4ade80;
+  font-weight:600;
+}
+.growth-delta::before{content:'▲';font-size:9px;}
+
+/* ============ PHOTO GALLERY (generic, reused) ============ */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-top:32px;
+}
+.gallery.g-feature .g-item:first-child{grid-column:span 2;grid-row:span 2;}
+@media (max-width:760px){
+  .gallery{grid-template-columns:repeat(2,1fr);}
+  .gallery.g-feature .g-item:first-child{grid-column:span 2;grid-row:span 1;}
+}
+.g-item{
+  position:relative;
+  border-radius:12px;
+  overflow:hidden;
+  aspect-ratio:1/1;
+  background:var(--paper-dim);
+}
+.gallery.g-feature .g-item:first-child{aspect-ratio:auto;}
+.g-item img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 0.6s cubic-bezier(.2,.8,.2,1);
+}
+.g-item:hover img{transform:scale(1.06);}
+.g-item .g-cap{
+  position:absolute;
+  bottom:0;left:0;right:0;
+  padding:14px;
+  background:linear-gradient(0deg, rgba(20,24,31,0.85), transparent);
+  color:#fff;
+  font-size:12px;
+  font-family:var(--f-mono);
+  opacity:0;
+  transform:translateY(8px);
+  transition:all 0.3s ease;
+}
+.g-item:hover .g-cap{opacity:1;transform:translateY(0);}
+
+/* ============ CERTIFICATES ROW ============ */
+.cert-row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  margin-top:32px;
+}
+@media (max-width:820px){.cert-row{grid-template-columns:1fr;}}
+.cert-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius-md);
+  overflow:hidden;
+  box-shadow:0 6px 20px rgba(20,24,31,0.05);
+  transition:transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s ease;
+  position:relative;
+}
+.cert-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:3px;
+  background:linear-gradient(90deg, var(--valu-teal), var(--valu-orange));
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform 0.4s var(--ease);
+}
+.cert-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(46,124,140,0.16);border-color:transparent;}
+.cert-card:hover::before{transform:scaleX(1);}
+.cert-photo{
+  aspect-ratio:4/3;
+  overflow:hidden;
+  background:var(--paper-dim);
+}
+.cert-photo img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s var(--ease);}
+.cert-card:hover .cert-photo img{transform:scale(1.04);}
+.cert-body{padding:20px;}
+.cert-year{
+  font-family:var(--f-mono);
+  font-size:11px;
+  color:var(--valu-orange);
+  font-weight:700;
+  letter-spacing:0.06em;
+}
+.cert-name{
+  font-family:var(--f-display);
+  font-weight:800;
+  font-size:18px;
+  margin-top:6px;
+}
+.cert-desc{
+  font-size:13.5px;
+  color:var(--steel);
+  margin-top:8px;
+  line-height:1.5;
+}
+
+/* ============ SUBSECTION DIVIDER ============ */
+.subhead{
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+  margin-top:64px;
+  margin-bottom:8px;
+}
+.subhead h3{
+  font-family:var(--f-display);
+  font-weight:800;
+  font-size:clamp(20px,2.8vw,28px);
+}
+.subhead .line{
+  flex:1;
+  height:1px;
+  background:var(--line);
+}
+.subhead-sub{
+  color:var(--steel);
+  font-size:14.5px;
+  max-width:600px;
+  margin-bottom:20px;
+}
+
+/* ============ TAG CLOUD ============ */
+.tag-cloud{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.tag{
+  font-family:var(--f-mono);
+  font-size:12.5px;
+  padding:8px 16px;
+  border-radius:999px;
+  background:var(--paper-dim);
+  border:1px solid var(--line);
+  color:var(--ink-soft);
+  font-weight:500;
+  transition:all 0.25s var(--ease);
+}
+.tag:hover{background:var(--valu-teal);color:#fff;border-color:var(--valu-teal);transform:translateY(-2px);}
+.tag-gov{border-color:rgba(46,124,140,0.35);color:var(--valu-teal);}
+.tag-nc{border-color:rgba(184,134,59,0.35);color:var(--gold);background:rgba(184,134,59,0.06);}
+.tag-nc:hover{background:var(--gold);color:var(--ink);border-color:var(--gold);}
+
+/* ============ EXHIBITIONS ROW ============ */
+.exh-row{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:20px;
+  align-items:stretch;
+}
+@media (max-width:600px){.exh-row{grid-template-columns:1fr;}}
+.exh-card{
+  background:linear-gradient(135deg, var(--valu-teal) 0%, #1f5a67 100%);
+  color:#fff;
+  border-radius:var(--radius-md);
+  padding:24px 32px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.exh-card:last-child{background:var(--paper-dim);color:var(--ink-soft);}
+.exh-n{
+  font-family:var(--f-display);
+  font-weight:900;
+  font-size:40px;
+  color:var(--valu-orange-soft);
+  direction:ltr;
+}
+.exh-l{
+  font-size:14.5px;
+  margin-top:4px;
+  max-width:320px;
+}
+
+/* ============ RED CRESCENT ============ */
+.rc-section{
+  background:linear-gradient(180deg, #fff 0%, var(--paper) 100%);
+  position:relative;
+}
+.rc-section::before{
+  content:'';
+  position:absolute;
+  top:0;inset-inline-start:0;
+  width:6px;height:100%;
+  background:var(--rc-red);
+}
+.rc-crescent{
+  margin-bottom:20px;
+  filter:drop-shadow(0 4px 10px rgba(233,32,40,0.18));
+}
+.rc-highlight-grid{
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  gap:48px;
+  align-items:center;
+  margin-top:12px;
+}
+@media (max-width:900px){.rc-highlight-grid{grid-template-columns:1fr;}}
+.rc-events{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  margin-top:28px;
+}
+.rc-event{
+  display:flex;
+  gap:16px;
+  align-items:flex-start;
+  padding:18px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-inline-start:3px solid var(--rc-red);
+  border-radius:10px;
+}
+html[dir="rtl"] .rc-event{border-inline-start:1px solid var(--line);border-inline-end:3px solid var(--rc-red);}
+.rc-event-date{
+  font-family:var(--f-mono);
+  font-size:12px;
+  color:var(--rc-red);
+  font-weight:700;
+  white-space:nowrap;
+  min-width:110px;
+}
+.rc-event-body h4{
+  font-family:var(--f-display);
+  font-weight:700;
+  font-size:16px;
+}
+.rc-event-body p{
+  font-size:13.5px;
+  color:var(--steel);
+  margin-top:4px;
+}
+.rc-photo-main{
+  border-radius:16px;
+  overflow:hidden;
+  aspect-ratio:4/3;
+  box-shadow:0 20px 40px -12px rgba(0,0,0,0.15);
+}
+.rc-photo-main img{width:100%;height:100%;object-fit:cover;}
+
+/* ============ SKILLS / EDUCATION ============ */
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+@media (max-width:800px){.skills-grid{grid-template-columns:1fr;}}
+.skill-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:26px;
+}
+.skill-card h4{
+  font-family:var(--f-display);
+  font-weight:800;
+  font-size:16px;
+  color:var(--green);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.skill-card ul{
+  margin-top:16px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  list-style:none;
+}
+.skill-card li{
+  font-size:14px;
+  color:var(--ink-soft);
+  padding-inline-start:16px;
+  position:relative;
+}
+html[dir="rtl"] .skill-card li{padding-inline-start:0;padding-inline-end:16px;}
+.skill-card li::before{
+  content:'';
+  position:absolute;
+  inset-inline-start:0;
+  top:7px;
+  width:5px;height:5px;
+  border-radius:50%;
+  background:var(--gold);
+}
+html[dir="rtl"] .skill-card li::before{inset-inline-start:auto;inset-inline-end:0;}
+
+.edu-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  margin-top:20px;
+}
+@media (max-width:700px){.edu-row{grid-template-columns:1fr;}}
+.edu-card{
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:22px;
+  background:var(--paper-dim);
+}
+.edu-card .deg{
+  font-family:var(--f-display);
+  font-weight:700;
+  font-size:16px;
+}
+.edu-card .inst{
+  font-size:13.5px;
+  color:var(--steel);
+  margin-top:4px;
+}
+.edu-card .yr{
+  font-family:var(--f-mono);
+  font-size:11px;
+  color:var(--gold);
+  margin-top:10px;
+  display:inline-block;
+}
+
+.lang-row{
+  display:flex;
+  gap:32px;
+  margin-top:28px;
+}
+.lang-item{
+  font-family:var(--f-mono);
+  font-size:13px;
+  color:var(--steel);
+}
+.lang-item b{color:var(--ink);}
+
+/* ============ FOOTER / CTA ============ */
+.cta-section{
+  background:var(--ink);
+  color:var(--paper);
+  text-align:center;
+  padding-block:clamp(70px,10vw,110px);
+}
+.cta-section h2{
+  font-family:var(--f-display);
+  font-weight:900;
+  font-size:clamp(30px,5vw,50px);
+  max-width:640px;
+  margin:16px auto 0;
+  line-height:1.2;
+}
+.cta-section p{
+  color:var(--steel-light);
+  margin-top:18px;
+  font-size:16px;
+}
+.cta-buttons{
+  display:flex;
+  justify-content:center;
+  gap:16px;
+  margin-top:36px;
+  flex-wrap:wrap;
+}
+.footer-bottom{
+  border-top:1px solid var(--line-dark);
+  margin-top:60px;
+  padding-top:28px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  font-family:var(--f-mono);
+  font-size:12px;
+  color:var(--steel-light);
+}
+
+/* ============================================================
+   V3 ADDITIONS — Navbar, Hero redesign, Interactive polish
+   ============================================================ */
+
+/* ---- Grain texture (subtle, on dark sections only) ---- */
+.grain{
+  position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0.035;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- Loader ---- */
+#loader{
+  position:fixed;inset:0;z-index:9999;background:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity 0.6s cubic-bezier(.2,.8,.2,1), visibility 0.6s;
+}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none;}
+#loader .loader-mark{
+  font-family:var(--f-display);font-weight:900;font-size:15px;letter-spacing:0.3em;
+  color:var(--gold);opacity:0;animation:loaderIn 1.2s ease forwards 0.15s;
+}
+@keyframes loaderIn{0%{opacity:0;letter-spacing:0.6em;}100%{opacity:1;letter-spacing:0.3em;}}
+
+/* ---- Scroll progress bar ---- */
+#scroll-progress{
+  position:fixed;top:0;left:0;height:2.5px;background:var(--gold);z-index:400;width:0%;
+  transition:width 0.1s linear;
+}
+
+/* ---- Custom cursor (desktop only) ---- */
+@media (hover:hover) and (pointer:fine){
+  body{cursor:none;}
+  #cursor-dot, #cursor-ring{
+    position:fixed;top:0;left:0;pointer-events:none;z-index:9998;
+    border-radius:50%;transform:translate(-50%,-50%);
+  }
+  #cursor-dot{width:6px;height:6px;background:var(--gold);}
+  #cursor-ring{
+    width:32px;height:32px;border:1px solid rgba(184,134,59,0.5);
+    transition:width 0.2s ease,height 0.2s ease,opacity 0.2s ease,border-color 0.2s ease;
+  }
+  #cursor-ring.grow{width:52px;height:52px;border-color:var(--gold);}
+}
+@media (hover:none){#cursor-dot,#cursor-ring{display:none;}}
+
+/* ---- Back to top ---- */
+#back-to-top{
+  position:fixed;bottom:28px;left:28px;z-index:300;
+  width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--paper);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 26px rgba(0,0,0,0.25);
+  opacity:0;visibility:hidden;transform:translateY(12px);
+  transition:opacity 0.35s ease,visibility 0.35s,transform 0.35s cubic-bezier(.2,.8,.2,1),background 0.3s ease;
+}
+#back-to-top.show{opacity:1;visibility:visible;transform:translateY(0);}
+@media (hover:hover) and (pointer:fine){
+  #back-to-top:hover{background:var(--gold);color:var(--ink);}
+}
+
+/* ---- WhatsApp floating button ---- */
+#whatsapp-btn{
+  position:fixed;bottom:28px;right:28px;z-index:300;
+  width:58px;height:58px;border-radius:50%;background:#25D366;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 30px rgba(37,211,102,0.4);
+  transition:transform 0.3s cubic-bezier(.2,.8,.2,1);
+  animation:wa-pulse 2.6s infinite;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+@media (hover:hover) and (pointer:fine){
+  #whatsapp-btn:hover{transform:scale(1.08);}
+}
+@keyframes wa-pulse{
+  0%,100%{box-shadow:0 12px 30px rgba(37,211,102,0.4);}
+  50%{box-shadow:0 12px 30px rgba(37,211,102,0.4),0 0 0 10px rgba(37,211,102,0.12);}
+}
+
+/* ---- Sticky navbar ---- */
+#site-nav{
+  position:fixed;top:0;left:0;right:0;z-index:250;
+  padding:18px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+}
+#site-nav.scrolled{
+  background:rgba(20,24,31,0.86);backdrop-filter:blur(14px);
+  padding-block:12px;box-shadow:0 4px 24px rgba(0,0,0,0.2);
+}
+.nav-logo{
+  font-family:var(--f-mono);font-weight:700;font-size:14px;color:var(--paper);
+  letter-spacing:0.06em;display:flex;align-items:center;gap:8px;
+}
+.nav-logo .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);}
+.nav-links{display:flex;gap:6px;align-items:center;}
+@media (max-width:900px){.nav-links{display:none;}}
+.nav-links a{
+  font-family:var(--f-mono);font-size:12px;color:var(--steel-light);
+  padding:8px 14px;border-radius:999px;transition:all 0.25s ease;letter-spacing:0.03em;
+}
+.nav-links a:hover{color:var(--paper);}
+.nav-links a.active{color:var(--ink);background:var(--gold);}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.nav-cta{
+  font-family:var(--f-mono);font-size:12px;padding:9px 18px;border-radius:999px;
+  border:1px solid rgba(247,245,240,0.25);color:var(--paper);transition:all 0.25s ease;
+}
+.nav-cta:hover{background:var(--paper);color:var(--ink);border-color:var(--paper);}
+.nav-burger{display:none;width:38px;height:38px;border-radius:50%;border:1px solid rgba(247,245,240,0.25);align-items:center;justify-content:center;color:var(--paper);}
+@media (max-width:900px){.nav-burger{display:flex;}}
+.mobile-menu{
+  position:fixed;inset:0;background:var(--ink);z-index:260;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+  opacity:0;visibility:hidden;transition:opacity 0.35s ease,visibility 0.35s;
+}
+.mobile-menu.open{opacity:1;visibility:visible;}
+.mobile-menu a{font-family:var(--f-display);font-size:26px;color:var(--paper);font-weight:700;}
+.mobile-menu-close{position:absolute;top:24px;inset-inline-end:24px;color:var(--paper);width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(247,245,240,0.25);border-radius:50%;}
+
+/* ---- New Hero w/ slideshow bg ---- */
+.hero-v2{
+  min-height:100svh;position:relative;overflow:hidden;
+  display:flex;align-items:center;background:var(--ink);
+  padding-block:120px 80px;
+}
+.hero-slideshow{position:absolute;inset:0;z-index:0;}
+.hero-slideshow img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;filter:grayscale(0.15) brightness(0.85) contrast(1.05);
+  animation:slideshow 24s infinite;
+}
+.hero-slideshow img:nth-child(1){animation-delay:0s;}
+.hero-slideshow img:nth-child(2){animation-delay:6s;}
+.hero-slideshow img:nth-child(3){animation-delay:12s;}
+.hero-slideshow img:nth-child(4){animation-delay:18s;}
+@keyframes slideshow{
+  0%{opacity:0;}
+  3%{opacity:0.85;}
+  22%{opacity:0.85;}
+  27%{opacity:0;}
+  100%{opacity:0;}
+}
+.hero-scrim{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg, rgba(20,24,31,0.25) 0%, rgba(20,24,31,0.6) 55%, var(--ink) 100%);
+}
+.hero-v2 .hero-inner{position:relative;z-index:2;}
+.hero-services-row{
+  display:flex;gap:28px;margin-top:52px;flex-wrap:wrap;
+  padding-top:32px;border-top:1px solid var(--line-dark);
+}
+.hero-service{font-family:var(--f-mono);font-size:12px;color:var(--steel-light);display:flex;align-items:center;gap:8px;}
+.hero-service::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--gold);}
+
+/* ---- Magnetic buttons ---- */
+.magnetic{will-change:transform;}
+
+/* ---- Mission / Vision ---- */
+.mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);border:1px solid var(--line);margin-top:8px;}
+@media (max-width:760px){.mv-grid{grid-template-columns:1fr;}}
+.mv-cell{background:var(--paper);padding:44px 36px;}
+.mv-cell .mv-icon{font-family:var(--f-mono);font-size:11px;color:var(--gold);letter-spacing:0.1em;}
+.mv-cell h3{font-family:var(--f-display);font-weight:800;font-size:26px;margin-top:14px;}
+.mv-cell p{margin-top:16px;font-size:15.5px;color:var(--steel);line-height:1.75;max-width:440px;}
+
+/* ---- What I Believe (v3 palette-matched) ---- */
+.believe-sec{background:var(--ink);color:var(--paper);position:relative;}
+.believe-quote{
+  font-family:var(--f-display);font-weight:600;font-size:clamp(22px,3.1vw,34px);
+  line-height:1.55;max-width:880px;color:var(--paper);
+}
+.believe-quote .hl{color:var(--gold-soft);font-style:italic;}
+.believe-attr{margin-top:28px;font-family:var(--f-mono);font-size:12.5px;color:var(--steel-light);}
+.believe-list{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(247,245,240,0.1);}
+@media (max-width:800px){.believe-list{grid-template-columns:1fr;}}
+.believe-item{background:var(--ink);padding:28px 6px 6px 0;}
+.believe-item-num{font-family:var(--f-mono);font-size:12px;color:var(--gold-soft);}
+.believe-item h4{font-family:var(--f-display);font-weight:700;font-size:19px;margin-top:12px;color:var(--paper);}
+.believe-item p{margin-top:10px;font-size:14px;color:var(--steel-light);line-height:1.65;}
+
+/* ---- How I Work ---- */
+.work-grid{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+@media (max-width:900px){.work-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:520px){.work-grid{grid-template-columns:1fr;}}
+.work-step{padding:30px 20px;border-inline-end:1px solid var(--line);transition:background 0.3s ease;}
+.work-step:hover{background:var(--paper-dim);}
+.work-step-num{font-family:var(--f-mono);font-size:12px;color:var(--green);}
+.work-step h4{font-family:var(--f-display);font-weight:800;font-size:18px;margin-top:12px;}
+.work-step p{margin-top:8px;font-size:13px;color:var(--steel);line-height:1.6;}
+
+/* ---- Case Study ---- */
+.case-sec{background:var(--paper-dim);}
+.case-meta{display:flex;gap:32px;margin-top:28px;flex-wrap:wrap;}
+.case-meta-item{font-family:var(--f-mono);font-size:11.5px;color:var(--steel);}
+.case-meta-item b{display:block;color:var(--ink);font-size:14px;margin-top:4px;font-family:var(--f-body);}
+.case-stages{margin-top:56px;}
+.case-stage{display:grid;grid-template-columns:170px 1fr;gap:36px;padding-block:36px;border-top:1px solid var(--line);}
+@media (max-width:760px){.case-stage{grid-template-columns:1fr;gap:10px;}}
+.case-stage-label{font-family:var(--f-mono);font-size:11.5px;color:var(--gold);letter-spacing:0.08em;text-transform:uppercase;}
+.case-stage h3{font-family:var(--f-display);font-weight:700;font-size:20px;margin-top:8px;}
+.case-stage p{margin-top:12px;font-size:15px;color:var(--ink-soft);line-height:1.75;max-width:660px;}
+.case-map-frame{margin-top:44px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--ink);padding:18px;}
+.case-map-frame img{width:100%;border-radius:8px;transition:transform 0.6s cubic-bezier(.2,.8,.2,1);}
+.case-map-frame:hover img{transform:scale(1.03);}
+
+/* ---- MBA Graduation ---- */
+.mba-sec{background:var(--paper);}
+.mba-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:28px;}
+@media (max-width:760px){.mba-facts{grid-template-columns:1fr;}}
+.mba-fact{background:var(--paper);padding:22px 24px;}
+.mba-fact .l{font-family:var(--f-mono);font-size:11px;letter-spacing:0.1em;color:var(--gold);text-transform:uppercase;}
+.mba-fact .v{margin-top:8px;font-family:var(--f-display);font-weight:700;font-size:17px;line-height:1.4;}
+.mba-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;}
+.mba-item{position:relative;overflow:hidden;border-radius:14px;background:var(--paper-dim);margin:0;}
+.mba-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.7s cubic-bezier(.2,.8,.2,1);}
+.mba-item:hover img{transform:scale(1.05);}
+.mba-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;background:linear-gradient(0deg,rgba(20,24,31,0.82),transparent);color:#fff;font-family:var(--f-mono);font-size:11.5px;letter-spacing:0.03em;}
+.mba-a{grid-column:span 8;height:460px;}
+.mba-a img{object-position:center 22%;}
+.mba-b{grid-column:span 4;height:460px;}
+.mba-b img{object-position:center 18%;}
+.mba-c,.mba-d,.mba-e{grid-column:span 4;height:300px;}
+.mba-f{grid-column:span 5;height:340px;}
+.mba-g{grid-column:span 7;height:340px;}
+@media (max-width:760px){
+  .mba-item{grid-column:span 12 !important;height:280px !important;}
+  .mba-b{height:440px !important;}
+}
+</style>
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e2b063fa3ff440181aaf90e452063c6"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+
+<div class="lang-toggle" role="group" aria-label="Language switch">
+  <button id="btn-ar" onclick="setLang('ar')">عربي</button>
+  <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+</div>
+
+<!-- ============ HERO ============ -->
+<div id="loader"><div class="loader-mark">KW</div></div>
+<div class="grain"></div>
+<div id="scroll-progress"></div>
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<nav id="site-nav">
+  <a href="#hero" class="nav-logo"><span class="dot"></span> KW</a>
+  <div class="nav-links">
+    <a href="#hero" data-section="hero" data-t="nav.home">الرئيسية</a>
+    <a href="#journey" data-section="journey" data-t="nav.journey">المسيرة</a>
+    <a href="#valu" data-section="valu" data-t="nav.projects">المشاريع</a>
+    <a href="#recognition" data-section="recognition" data-t="nav.recognition">التقدير</a>
+    <a href="#redcrescent" data-section="redcrescent" data-t="nav.volunteer">التطوع</a>
+    <a href="#mba" data-section="mba" data-t="nav.mba">MBA</a>
+    <a href="#skills" data-section="skills" data-t="nav.skills">المهارات</a>
+  </div>
+  <div class="nav-right">
+    <a class="nav-cta magnetic" href="#connect-final" data-t="nav.cta">لنتحدث</a>
+    <button class="nav-burger" id="burger-btn" aria-label="menu">
+      <svg width="18" height="14" viewBox="0 0 18 14" fill="none"><path d="M0 1H18M0 7H18M0 13H18" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <button class="mobile-menu-close" id="mobile-menu-close">✕</button>
+  <a href="#hero" data-t="nav.home">الرئيسية</a>
+  <a href="#journey" data-t="nav.journey">المسيرة</a>
+  <a href="#valu" data-t="nav.projects">المشاريع</a>
+  <a href="#recognition" data-t="nav.recognition">التقدير</a>
+  <a href="#redcrescent" data-t="nav.volunteer">التطوع</a>
+  <a href="#mba" data-t="nav.mba">MBA</a>
+  <a href="#skills" data-t="nav.skills">المهارات</a>
+</div>
+
+<a id="whatsapp-btn" href="https://wa.me/201156910186" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.92 0-2.65-1.03-5.14-2.9-7.01A9.87 9.87 0 0 0 12.04 2m0 1.67c2.24 0 4.35.87 5.93 2.46a8.23 8.23 0 0 1 2.43 5.86c0 4.58-3.73 8.31-8.32 8.31a8.3 8.3 0 0 1-4.21-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.27-4.42c0-4.58 3.73-8.35 8.23-8.35m-4.6 4.75c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.03 0 1.2.87 2.36.99 2.52.12.16 1.7 2.72 4.2 3.7 2.08.82 2.5.66 2.95.62.45-.04 1.46-.6 1.66-1.17.2-.58.2-1.08.14-1.18-.06-.1-.22-.16-.46-.28-.24-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.56.12-.16.24-.64.8-.78.97-.14.16-.29.18-.53.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.35-1.67-.14-.24-.02-.37.11-.49.11-.11.24-.29.36-.43.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.56-1.36-.78-1.86-.2-.5-.42-.42-.56-.43z"/></svg>
+</a>
+
+<button id="back-to-top" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<header class="hero hero-v2" id="hero">
+  <div class="hero-slideshow" aria-hidden="true">
+    <img src="images/valu-team-large.jpg" alt="">
+    <img src="images/rc-sisi-group.jpg" alt="">
+    <img src="images/lemarche-01.jpg" alt="">
+    <img src="images/coach-01.jpg" alt="">
+  </div>
+  <div class="hero-scrim"></div>
+  <div class="hero-inner">
+    <div class="hero-text-col">
+      <div class="hero-eyebrow" data-t="hero.eyebrow">Cairo, Egypt — Sales Leadership</div>
+      <h1 data-t="hero.name">Khaled <span class="accent">Wagdy</span></h1>
+      <p class="hero-tagline" data-t="hero.tagline">Sales & Business Development Leader | Scaling Teams, Revenue & Customer Growth</p>
+      <div class="hero-meta">
+        <span data-t="hero.meta1">Sales Manager @ Quick Discount App</span>
+        <span data-t="hero.meta2">10+ Years Experience</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary magnetic" href="#valu">
+          <span data-t="hero.cta3">استعرض الخدمات</span>
+        </a>
+        <a class="btn btn-ghost magnetic" href="#connect-final">
+          <span data-t="hero.cta2">تواصل معايا</span>
+        </a>
+      </div>
+      <div class="hero-services-row">
+        <span class="hero-service" data-t="hero.svc1">قيادة فرق مبيعات</span>
+        <span class="hero-service" data-t="hero.svc2">تصميم مناطق عمل</span>
+        <span class="hero-service" data-t="hero.svc3">برامج سفراء وتفعيل</span>
+        <span class="hero-service" data-t="hero.svc4">تدريب وتطوير فرق</span>
+      </div>
+    </div>
+    <div class="hero-photo-col">
+      <div class="hero-photo-frame">
+        <img src="images/profile.jpg" alt="Khaled Wagdy">
+        <div class="hero-photo-tag" data-t="hero.phototag">Cairo, Egypt</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span data-t="hero.scroll">SCROLL</span><span class="line"></span></div>
+</header>
+
+<!-- ============ IMPACT STRIP ============ -->
+<section class="impact" style="padding-block:clamp(48px,7vw,72px);">
+  <div class="wrap">
+    <div class="impact-grid">
+      <div class="impact-item reveal">
+        <div class="impact-num" data-count="58.6" data-suffix="M+">0</div>
+        <div class="impact-label" data-t="impact.l1">صافي ربح (ج.م) عبر برنامج السفراء</div>
+      </div>
+      <div class="impact-item reveal">
+        <div class="impact-num" data-count="750" data-suffix="+">0</div>
+        <div class="impact-label" data-t="impact.l2">سفير تم تجنيدهم وتدريبهم</div>
+      </div>
+      <div class="impact-item reveal">
+        <div class="impact-num" data-count="2000" data-suffix="+">0</div>
+        <div class="impact-label" data-t="impact.l3">فرع شريك تم تفعيله وتدريبه</div>
+      </div>
+      <div class="impact-item reveal">
+        <div class="impact-num" data-count="63673" data-suffix="">0</div>
+        <div class="impact-label" data-t="impact.l4">عميل جديد — برنامج شباب valU</div>
+      </div>
+      <div class="impact-item reveal">
+        <div class="impact-num" data-count="40" data-suffix="+">0</div>
+        <div class="impact-label" data-t="impact.l5">جامعة على مستوى مصر</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main id="main-content">
+
+<!-- ============ JOURNEY / TIMELINE ============ -->
+<!-- ============ MISSION / VISION ============ -->
+<section id="mission-vision">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="pin" data-t="mv.eyebrow">الرسالة والرؤية</span>
+      <h2 data-t="mv.title">ليه بعمل اللي بعمله</h2>
+    </div>
+    <div class="mv-grid reveal">
+      <div class="mv-cell">
+        <div class="mv-icon" data-t="mv.mission.tag">MISSION</div>
+        <h3 data-t="mv.mission.h">الرسالة</h3>
+        <p data-t="mv.mission.p">أبني فرق مبيعات قادرة تحوّل أي استراتيجية لنمو حقيقي مقاس بالأرقام — من خلال أنظمة عمل واضحة، وقيادة تفهم اختلاف الناس بدل ما تفرض عليهم قالب واحد.</p>
+      </div>
+      <div class="mv-cell">
+        <div class="mv-icon" data-t="mv.vision.tag">VISION</div>
+        <h3 data-t="mv.vision.h">الرؤية</h3>
+        <p data-t="mv.vision.p">أبقى مرجع موثوق في بناء وتوسيع فرق المبيعات في السوق المصري — قائد يُطلب رأيه مش بس نتايجه، وتترك بصمة أنظمة تفضل شغالة حتى بعد ما يتغير الأشخاص.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT I BELIEVE ============ -->
+<section class="believe-sec">
+  <div class="wrap">
+    <span class="pin gold reveal" data-t="believe.eyebrow">ما أؤمن به</span>
+    <p class="believe-quote reveal" style="margin-top:22px;" data-t="believe.quote">مفيش موظف <span class="hl">عاجز</span> عن أداء دوره كويس؛ أحيانًا هو محتاج بس التوجيه الصح، الدعم، والمحاسبة. القيادة مش مقاس واحد يناسب الكل — الناس بتفكر وبتتعلم وبتستجيب بطرق مختلفة. دور القائد إنه يفهم الفروق دي، يطلق إمكانيات كل شخص، ويميّز بين اللي بيسعى يوصل لأبعد من كده واللي مكتفي إنه يحقق المطلوب بس.</p>
+    <div class="believe-attr reveal" data-t="believe.attr">— خالد وجدي</div>
+    <div class="believe-list reveal">
+      <div class="believe-item">
+        <div class="believe-item-num">01</div>
+        <h4 data-t="believe.i1.h">لا يوجد موظف عاجز</h4>
+        <p data-t="believe.i1.p">كل شخص قادر على الأداء الجيد لو حصل على التوجيه والدعم والمحاسبة الصح.</p>
+      </div>
+      <div class="believe-item">
+        <div class="believe-item-num">02</div>
+        <h4 data-t="believe.i2.h">القيادة مش مقاس واحد</h4>
+        <p data-t="believe.i2.p">الناس بتفكر وبتتعلم وبتستجيب بطرق مختلفة، فطريقة التعامل لازم تختلف باختلافهم.</p>
+      </div>
+      <div class="believe-item">
+        <div class="believe-item-num">03</div>
+        <h4 data-t="believe.i3.h">اعرف مين بيسعى لأبعد</h4>
+        <p data-t="believe.i3.p">دور القائد إنه يميّز بين اللي بيسعى يوصل لأبعد واللي مكتفي بتحقيق المطلوب بس.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW I WORK ============ -->
+<section id="how-i-work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="pin" data-t="work.eyebrow">أسلوب العمل</span>
+      <h2 data-t="work.title">إطار عملي بيتكرر في كل دور قدته</h2>
+    </div>
+  </div>
+  <div class="work-grid reveal">
+    <div class="work-step"><div class="work-step-num">01</div><h4 data-t="work.s1.h">فهم</h4><p data-t="work.s1.p">السوق · العميل · الفريق</p></div>
+    <div class="work-step"><div class="work-step-num">02</div><h4 data-t="work.s2.h">هيكلة</h4><p data-t="work.s2.p">المناطق · الأدوار · المؤشرات</p></div>
+    <div class="work-step"><div class="work-step-num">03</div><h4 data-t="work.s3.h">تنفيذ</h4><p data-t="work.s3.p">الميداني · التليسيلز · الشراكات</p></div>
+    <div class="work-step"><div class="work-step-num">04</div><h4 data-t="work.s4.h">قياس</h4><p data-t="work.s4.p">الأداء · التحويل · الإيرادات</p></div>
+    <div class="work-step"><div class="work-step-num">05</div><h4 data-t="work.s5.h">توسّع</h4><p data-t="work.s5.p">الفريق · العمليات · السوق</p></div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="pin" data-t="journey.eyebrow">المسيرة المهنية</span>
+      <h2 data-t="journey.title">من البيع المباشر إلى قيادة فرق على مستوى الجمهورية</h2>
+      <p data-t="journey.sub">عشر سنوات من النمو المتدرج عبر التجزئة الفاخرة، التكنولوجيا المالية، والشركات الناشئة سريعة النمو.</p>
+    </div>
+
+    <div class="timeline-track">
+
+      <div class="tl-item current reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-date" data-t="journey.qd.date">مارس 2026 — حتى الآن</div>
+        <div class="tl-role">Sales Manager</div>
+        <div class="tl-org">Quick Discount App — A2Z Information &amp; Services</div>
+        <div class="tl-desc">
+          <p data-t="journey.qd.intro">قيادة ثلاثة فرق متكاملة مسؤولة عن اكتساب العملاء والشراكات التجارية والتفعيل الرقمي على مستوى القاهرة الكبرى والإسكندرية.</p>
+          <ul>
+            <li><b data-t="journey.qd.li1.h">برنامج سفراء الشباب — </b><span data-t="journey.qd.li1.p">قيادة وإدارة شبكة تضم أكثر من 200 سفير طلابي عبر جامعات مصر، مع برامج تدريب شاملة أدّت لزيادة قاعدة العملاء 25 ضعفًا خلال أول 3 أشهر.</span></li>
+            <li><b data-t="journey.qd.li2.h">فريق المبيعات الميداني — </b><span data-t="journey.qd.li2.p">بناء وتوسيع فريق ميداني من الصفر لإدارة أكثر من 2,000 فرع شريك عبر القاهرة الكبرى والإسكندرية في قطاعات المطاعم والمقاهي والرعاية الصحية والترفيه.</span></li>
+            <li><b data-t="journey.qd.li3.h">فريق التليسيلز — </b><span data-t="journey.qd.li3.p">بناء فريق تليسيلز من الصفر وتصميم برامج تدريبية لتفعيل العملاء غير النشطين وزيادة الاشتراكات المدفوعة والإيرادات.</span></li>
+          </ul>
+        </div>
+        <span class="tl-badge" data-t="journey.qd.badge">القيادة الحالية</span>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2024 — 2026</div>
+        <div class="tl-role" data-t="journey.valu4.role">Program Manager — Youth Engagement</div>
+        <div class="tl-org">valU (EFG Hermes FinTech)</div>
+        <div class="tl-desc">
+          <p data-t="journey.valu4.p1">قيادة وتوسيع أكبر برنامج سفراء جامعي في مصر منذ إطلاقه في 2024. تجنيد وتدريب وإدارة أكثر من 750 سفيرًا عبر أهم الجامعات الحكومية والخاصة.</p>
+          <ul>
+            <li data-t="journey.valu4.li1">استقطاب 63,673 عميلًا جديدًا خلال أول عامين</li>
+            <li data-t="journey.valu4.li2">تحقيق حجم تمويلات تجاوز 554.5 مليون جنيه</li>
+            <li data-t="journey.valu4.li3">إتمام أكثر من 61,481 عملية تمويل</li>
+            <li data-t="journey.valu4.li4">صافي ربح 58.6 مليون جنيه خلال أول عامين</li>
+            <li data-t="journey.valu4.li5">تخطيط وقيادة فعاليات تفعيل جامعية واسعة النطاق على مستوى الجمهورية</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2023 — 2024</div>
+        <div class="tl-role" data-t="journey.valu3.role">Sales Operations Supervisor</div>
+        <div class="tl-org">valU (EFG Hermes FinTech)</div>
+        <div class="tl-desc">
+          <p data-t="journey.valu3.p1">قيادة فرق تفعيل المبيعات والتمويل العقاري خلال موسم الساحل الشمالي 2023، بإشراف يومي على الأداء ومؤشرات الفريق عبر أكثر من 15 موقعًا مميزًا.</p>
+          <ul>
+            <li data-t="journey.valu3.li1">Marassi · Marina · Porto Golf · Hacienda Bay · Telal · Amwaj · Almaza Bay · Ghazala Bay · Caesar Bay · Stella</li>
+            <li data-t="journey.valu3.li2">تحقيق الفريق لأعلى رقم مبيعات في تاريخ الشركة بالساحل الشمالي، مع تقدير رسمي للأداء المتميز</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2022 — 2023</div>
+        <div class="tl-role" data-t="journey.valu2.role">Team Leader — Field Sales</div>
+        <div class="tl-org">valU (EFG Hermes FinTech)</div>
+        <div class="tl-desc">
+          <p data-t="journey.valu2.p1">ترقية لمنصب Team Leader، بإدارة عمليات المبيعات عبر أهم مواقع الجيزة الاستراتيجية، ومتابعة مؤشرات الأداء وضمان استمرارية العمل وسرعة حل مشاكل العملاء.</p>
+          <ul>
+            <li data-t="journey.valu2.li1">Mall of Arabia · Smart Village · أول فرع Sha2lbaz لـ valU · نادي الأهلي الشيخ زايد · S Club · IKEA · Hyper One · Dandy Mall</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2021 — 2022</div>
+        <div class="tl-role" data-t="journey.valu1.role">Sales Agent</div>
+        <div class="tl-org">valU (EFG Hermes FinTech)</div>
+        <div class="tl-desc">
+          <p data-t="journey.valu1.p1">تصدّر الأداء في تفعيل العملاء على مستوى الجمهورية عام 2022، بتفعيل شخصي لـ 4,095 عميلًا خلال العام — أعلى رقم فردي في الشركة. حصل على لقب Top Customer Activator وجائزة أداء بقيمة 250,000 جنيه تقديرًا لهذا الإنجاز الاستثنائي ومساهمته في نمو قاعدة العملاء.</p>
+        </div>
+        <span class="tl-badge" data-t="journey.valu1.badge">🏆 Top Customer Activation Performer — valU 2022</span>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2019 — 2021</div>
+        <div class="tl-role" data-t="journey.azadea.role">Sales Associate</div>
+        <div class="tl-org">Azadea Group — Massimo Dutti</div>
+        <div class="tl-desc">
+          <p data-t="journey.azadea.p1">مبيعات تجزئة فاخرة B2C في بيئة عالية الحركة، مع مسؤوليات إدارة المخزون والمنتج.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUICK DISCOUNT SPOTLIGHT ============ -->
+<section class="qd-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="pin qd" data-t="qd.eyebrow">القيادة الحالية — Quick Discount App</span>
+      <h2 data-t="qd.title">قيادة ثلاثة فرق نمو من الصفر خلال أشهر معدودة</h2>
+      <p style="color:var(--steel-light)" data-t="qd.sub">القاهرة الكبرى والإسكندرية — ثلاث محاور نمو متكاملة، فريق واحد متماسك.</p>
+    </div>
+
+    <div class="qd-pillars reveal">
+      <div class="qd-pillar">
+        <div class="qd-pillar-stat"><span data-count="200" data-suffix="+">0</span></div>
+        <div class="qd-pillar-label" data-t="qd.pillar1.label">سفير طلابي</div>
+        <h4 data-t="qd.pillar1.h">برنامج سفراء الشباب</h4>
+        <p data-t="qd.pillar1.p">قيادة وإدارة شبكة سفراء طلابية عبر جامعات مصر، ببرامج تدريب شاملة على مميزات التطبيق وأساليب الترويج الفعّالة.</p>
+        <div class="qd-pillar-tag" data-t="qd.pillar1.tag">×25 نمو في قاعدة العملاء خلال 3 أشهر</div>
+      </div>
+      <div class="qd-pillar">
+        <div class="qd-pillar-stat"><span data-count="2000" data-suffix="+">0</span></div>
+        <div class="qd-pillar-label" data-t="qd.pillar2.label">فرع شريك</div>
+        <h4 data-t="qd.pillar2.h">فريق المبيعات الميداني</h4>
+        <p data-t="qd.pillar2.p">بناء فريق ميداني من الصفر لتفعيل الشركاء وتدريب الفروع وحل مشاكل العملاء عبر القاهرة الكبرى والإسكندرية.</p>
+        <div class="qd-pillar-tag" data-t="qd.pillar2.tag">مطاعم · مقاهي · رعاية صحية · ترفيه</div>
+      </div>
+      <div class="qd-pillar">
+        <div class="qd-pillar-stat"><span class="qd-pillar-icon">BUILT</span></div>
+        <div class="qd-pillar-label" data-t="qd.pillar3.label">تفعيل واستبقاء</div>
+        <h4 data-t="qd.pillar3.h">فريق التليسيلز</h4>
+        <p data-t="qd.pillar3.p">بناء فريق تليسيلز من الصفر لتفعيل العملاء غير النشطين وزيادة معدلات التحويل عبر أحدث العروض وتحديثات المنصة.</p>
+        <div class="qd-pillar-tag" data-t="qd.pillar3.tag">اشتراكات مدفوعة وخدمات مميزة</div>
+      </div>
+    </div>
+
+    <div class="qd-grid" style="margin-top:56px;">
+      <div class="reveal">
+        <p style="color:var(--paper-dim);font-size:16px;max-width:520px;" data-t="qd.p1">
+          صمّمت تقسيمًا جغرافيًا لمناطق العمل (Territory Mapping) لتوزيع فريق المبيعات بشكل متوازن على مستوى القاهرة الكبرى والإسكندرية — كل منطقة تُدار حول نقطة مركزية تغطي عدة أحياء، لضمان تغطية عادلة وكفاءة تشغيلية أعلى.
+        </p>
+
+        <div class="growth-bar-wrap">
+          <div class="growth-bar-label">
+            <span data-t="qd.growth.label">نمو قاعدة المستخدمين (أبريل – يونيو 2026)</span>
+            <span style="direction:ltr" data-t="qd.growth.value">1,800 → ~50,000</span>
+          </div>
+          <div class="growth-bar"><div class="growth-bar-fill" data-fill="96"></div></div>
+          <div class="growth-delta" data-t="qd.growth.delta">نمو بمعدل ×27 خلال 90 يومًا</div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="territory-map-pro territory-map-img">
+          <img src="images/territory-map-real.jpg" alt="خريطة توزيع مناطق العمل" data-alt-ar="خريطة توزيع مناطق العمل" data-alt-en="Territory work-area distribution map">
+        </div>
+        <div class="territory-caption" data-t="qd.map.caption">11 Territory جغرافي عبر القاهرة الكبرى والجيزة والإسكندرية — كل منطقة تضم عدة أحياء حول نقطة مركزية واحدة</div>
+      </div>
+    </div>
+
+    <div class="gallery reveal" style="grid-template-columns:repeat(2,1fr);margin-top:40px;">
+      <div class="g-item"><img src="images/qd-01.jpg" alt="فعالية Quick Discount" data-alt-ar="فعالية Quick Discount" data-alt-en="Quick Discount event"></div>
+      <div class="g-item"><img src="images/qd-02.jpg" alt="فعالية Quick Discount" data-alt-ar="فعالية Quick Discount" data-alt-en="Quick Discount event"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED CASE STUDY ============ -->
+<section class="case-sec" id="case-study">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="pin qd" data-t="case.eyebrow">دراسة حالة مميزة</span>
+      <h2 style="margin-top:16px;font-family:var(--f-display);font-weight:800;font-size:clamp(28px,4.5vw,46px);" data-t="case.title">نموذج التقسيم الجغرافي لمناطق المبيعات</h2>
+      <p style="margin-top:16px;font-size:17px;color:var(--steel);max-width:640px;" data-t="case.sub">إزاي حوّلت فريق مبيعات مبعثر جغرافيًا إلى نظام مناطق متوازن قابل للقياس، خلال أقل من 90 يوم.</p>
+      <div class="case-meta">
+        <div class="case-meta-item" data-t="case.meta1.l">الدور<b data-t="case.meta1.v">Sales Manager</b></div>
+        <div class="case-meta-item" data-t="case.meta2.l">النطاق<b data-t="case.meta2.v">القاهرة الكبرى، الجيزة، الإسكندرية</b></div>
+        <div class="case-meta-item" data-t="case.meta3.l">النتيجة<b data-t="case.meta3.v">نمو ×27 خلال 90 يومًا</b></div>
+      </div>
+    </div>
+
+    <div class="case-stages">
+      <div class="case-stage reveal">
+        <div class="case-stage-label" data-t="case.s1.label">التحدي</div>
+        <div><h3 data-t="case.s1.h">فريق مبيعات بيتوسّع بسرعة من غير خريطة عمل واضحة</h3>
+          <p data-t="case.s1.p">عند التعيين في مارس 2026، كان المطلوب بناء فريق مبيعات ميداني وتليسيلز من الصفر يغطي القاهرة الكبرى والإسكندرية. من غير تقسيم واضح للمسؤوليات الجغرافية، أي فريق بيكبر بالسرعة دي معرّض لتداخل الجهود وصعوبة قياس أداء كل منطقة بشكل مستقل.</p></div>
+      </div>
+      <div class="case-stage reveal">
+        <div class="case-stage-label" data-t="case.s2.label">الأسلوب</div>
+        <div><h3 data-t="case.s2.h">تصميم نظام مناطق حول نقاط مركزية</h3>
+          <p data-t="case.s2.p">صمّمت تقسيمًا جغرافيًا (Territory Mapping) يقسّم القاهرة الكبرى والجيزة والإسكندرية إلى 11 منطقة عمل متوازنة، كل منطقة مبنية حول نقطة مركزية تغطي عدة أحياء مجاورة.</p></div>
+      </div>
+      <div class="case-stage reveal">
+        <div class="case-stage-label" data-t="case.s3.label">التنفيذ</div>
+        <div><h3 data-t="case.s3.h">بناء ثلاثة فرق تشتغل على نفس الخريطة</h3>
+          <p data-t="case.s3.p">فريق ميداني لتفعيل الشركاء وتدريب الفروع، فريق تليسيلز لتفعيل العملاء غير النشطين، وبرنامج سفراء طلابي (200+ سفير) لاكتساب العملاء عبر الجامعات. كل فريق عارف منطقته ومسؤول عن نتيجتها.</p></div>
+      </div>
+      <div class="case-stage reveal">
+        <div class="case-stage-label" data-t="case.s4.label">النتيجة</div>
+        <div><h3 data-t="case.s4.h">نمو ×27 في قاعدة المستخدمين خلال 90 يومًا</h3>
+          <p data-t="case.s4.p">قاعدة المستخدمين نمت من 1,800 لحوالي 50,000 خلال أبريل ليونيو 2026 — نمو بمعدل ×27 خلال 90 يومًا، مع تفعيل أكثر من 2,000 فرع شريك.</p></div>
+      </div>
+    </div>
+
+    <div class="case-map-frame reveal">
+      <img src="images/territory-map-real.jpg" alt="خريطة توزيع مناطق العمل" data-alt-ar="خريطة توزيع مناطق العمل" data-alt-en="Territory work-area distribution map">
+    </div>
+  </div>
+</section>
+
+<!-- ============ VALU — AMBASSADOR PROGRAM ============ -->
+<section id="valu">
+  <div class="wrap" id="recognition">
+    <div class="section-head reveal">
+      <span class="pin teal" data-t="valu.eyebrow">valU — EFG Hermes FinTech</span>
+      <h2 data-t="valu.title">قيادة أكبر برنامج سفراء شبابي على مستوى الجمهورية</h2>
+      <p data-t="valu.sub">من مندوب مبيعات إلى قائد برنامج وطني — خمس سنوات من النمو المتواصل داخل فريق واحد.</p>
+    </div>
+
+    <div class="gallery g-feature reveal">
+      <div class="g-item"><img src="images/valu-team-large.jpg" alt="فريق سفراء valU" data-alt-ar="فريق سفراء valU" data-alt-en="valU ambassador team"><div class="g-cap" data-t="valu.g.cap1">تجمع فريق برنامج السفراء</div></div>
+      <div class="g-item"><img src="images/valu-03.jpg" alt="جناح valU في معرض" data-alt-ar="جناح valU في معرض" data-alt-en="valU booth at an exhibition"></div>
+      <div class="g-item"><img src="images/valu-04.jpg" alt="فريق السفراء ليلًا" data-alt-ar="فريق السفراء ليلًا" data-alt-en="Ambassador team at night"></div>
+      <div class="g-item"><img src="images/valu-05.jpg" alt="فعالية Startup Career Fair" data-alt-ar="فعالية Startup Career Fair" data-alt-en="Startup Career Fair event"></div>
+      <div class="g-item"><img src="images/valu-06.jpg" alt="جناح valU" data-alt-ar="جناح valU" data-alt-en="valU booth"></div>
+      <div class="g-item"><img src="images/valu-07.jpg" alt="فريق valU في معرض" data-alt-ar="فريق valU في معرض" data-alt-en="valU team at an exhibition"></div>
+      <div class="g-item"><img src="images/valu-08.jpg" alt="فريق valU الكبير" data-alt-ar="فريق valU الكبير" data-alt-en="The wider valU team"></div>
+      <div class="g-item"><img src="images/valu-09.jpg" alt="فريق valU على المنصة" data-alt-ar="فريق valU على المنصة" data-alt-en="valU team at the booth"></div>
+      <div class="g-item"><img src="images/valu-10.jpg" alt="فريق سفراء valU" data-alt-ar="فريق سفراء valU" data-alt-en="valU ambassador team"></div>
+    </div>
+
+    <!-- Universities tag cloud -->
+    <div class="subhead reveal"><h3 data-t="valu.uni.title">التواجد الجامعي</h3><div class="line"></div></div>
+    <p class="subhead-sub" data-t="valu.uni.sub">تفعيل مباشر داخل أكبر الجامعات الحكومية والخاصة على مستوى مصر.</p>
+    <div class="tag-cloud reveal">
+      <span class="tag tag-gov" data-t="valu.tag.alex">جامعة الإسكندرية</span>
+      <span class="tag tag-gov" data-t="valu.tag.ain">جامعة عين شمس</span>
+      <span class="tag tag-gov" data-t="valu.tag.helwan">جامعة حلوان</span>
+      <span class="tag" data-t="valu.tag.auc">AUC</span>
+      <span class="tag" data-t="valu.tag.guc">GUC</span>
+      <span class="tag" data-t="valu.tag.must">MUST</span>
+      <span class="tag" data-t="valu.tag.sadat">أكاديمية السادات</span>
+      <span class="tag" data-t="valu.tag.shorouk">أكاديمية الشروق</span>
+      <span class="tag" data-t="valu.tag.cic">CIC</span>
+      <span class="tag" data-t="valu.tag.eslsca">ESLSCA</span>
+      <span class="tag" data-t="valu.tag.nile">Nile University</span>
+      <span class="tag" data-t="valu.tag.herts">University of Hertfordshire</span>
+      <span class="tag" data-t="valu.tag.aast">AAST — Dokki</span>
+      <span class="tag" data-t="valu.tag.sv">AAST — Smart Village</span>
+      <span class="tag" data-t="valu.tag.sheraton">AAST — Sheraton</span>
+    </div>
+
+    <div class="gallery reveal" style="margin-top:24px;grid-template-columns:repeat(3,1fr);">
+      <div class="g-item"><img src="images/uni-extra-01.jpg" alt="فعالية جامعية" data-alt-ar="فعالية جامعية" data-alt-en="University event"></div>
+      <div class="g-item"><img src="images/uni-extra-02.jpg" alt="فعالية جامعية" data-alt-ar="فعالية جامعية" data-alt-en="University event"></div>
+      <div class="g-item"><img src="images/uni-extra-04.jpg" alt="فعالية valU مسائية" data-alt-ar="فعالية valU مسائية" data-alt-en="Evening valU event"></div>
+    </div>
+
+    <!-- Exhibitions -->
+    <div class="subhead reveal"><h3 data-t="valu.exh.title">المعارض والفعاليات الكبرى</h3><div class="line"></div></div>
+    <div class="exh-row reveal">
+      <div class="exh-card">
+        <div class="exh-n">8×</div>
+        <div class="exh-l" data-t="valu.exh.lm">Le Marché — على مدار 4 سنوات</div>
+      </div>
+      <div class="exh-card"><div class="exh-l" data-t="valu.exh.other">LA Market · Ceramica Market · Insomnia وفعاليات أخرى</div></div>
+    </div>
+    <div class="gallery reveal" style="grid-template-columns:repeat(4,1fr);margin-top:20px;">
+      <div class="g-item"><img src="images/lemarche-01.jpg" alt="فعالية Le Marché" data-alt-ar="فعالية Le Marché" data-alt-en="Le Marché event"></div>
+      <div class="g-item"><img src="images/lemarche-02.jpg" alt="فعالية Le Marché" data-alt-ar="فعالية Le Marché" data-alt-en="Le Marché event" style="object-position: 8% center;"></div>
+      <div class="g-item"><img src="images/lemarche-03.jpg" alt="فعالية Le Marché" data-alt-ar="فعالية Le Marché" data-alt-en="Le Marché event"></div>
+      <div class="g-item"><img src="images/lemarche-04.jpg" alt="فعالية Le Marché" data-alt-ar="فعالية Le Marché" data-alt-en="Le Marché event"></div>
+    </div>
+
+    <!-- Certificates -->
+    <div class="subhead reveal"><h3 data-t="valu.cert.title">شهادات التقدير</h3><div class="line"></div></div>
+    <p class="subhead-sub" data-t="valu.cert.sub">ثلاث سنوات متتالية من التقدير الرسمي من إدارة valU.</p>
+    <div class="cert-row reveal">
+      <div class="cert-card">
+        <div class="cert-photo"><img src="images/cert-topachiever.jpg" alt="Top Achiever 2022"></div>
+        <div class="cert-body">
+          <div class="cert-year">2022</div>
+          <div class="cert-name" data-t="valu.cert1.name">Top Achiever</div>
+          <div class="cert-desc" data-t="valu.cert1.desc">أعلى نسبة مبيعات محققة على مستوى مصر لعام 2022.</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-photo"><img src="images/cert-summerninja.jpg" alt="Summer Ninja 2023"></div>
+        <div class="cert-body">
+          <div class="cert-year">2023</div>
+          <div class="cert-name" data-t="valu.cert2.name">The Summer Ninja</div>
+          <div class="cert-desc" data-t="valu.cert2.desc">قيادة حملة الصيف وعمليات الساحل الشمالي 2023.</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-photo"><img src="images/cert-aboveandbeyond.jpg" alt="Above and Beyond 2024"></div>
+        <div class="cert-body">
+          <div class="cert-year">2024</div>
+          <div class="cert-name" data-t="valu.cert3.name">Above and Beyond</div>
+          <div class="cert-desc" data-t="valu.cert3.desc">قيادة برنامج الشباب (Youth Program) لعام 2024 بتميز.</div>
+        </div>
+      </div>
+    </div>
+    <div class="gallery reveal" style="margin-top:20px;">
+      <div class="g-item"><img src="images/award-01.jpg" alt="استلام شهادة تقدير" data-alt-ar="استلام شهادة تقدير" data-alt-en="Receiving a certificate of recognition"></div>
+      <div class="g-item"><img src="images/award-02.jpg" alt="استلام شهادة تقدير" data-alt-ar="استلام شهادة تقدير" data-alt-en="Receiving a certificate of recognition"></div>
+      <div class="g-item"><img src="images/award-03.jpg" alt="تسليم الشهادات للفريق" data-alt-ar="تسليم الشهادات للفريق" data-alt-en="Presenting certificates to the team"></div>
+      <div class="g-item"><img src="images/award-04.jpg" alt="جائزة PS5" data-alt-ar="جائزة PS5" data-alt-en="PS5 prize"></div>
+      <div class="g-item"><img src="images/award-05.jpg" alt="استلام شهادة تقدير" data-alt-ar="استلام شهادة تقدير" data-alt-en="Receiving a certificate of recognition"></div>
+      <div class="g-item"><img src="images/award-06.jpg" alt="تسليم شهادات الفريق" data-alt-ar="تسليم شهادات الفريق" data-alt-en="Team certificate ceremony" style="object-position: 88% center;"></div>
+    </div>
+
+    <!-- Coaching -->
+    <div class="subhead reveal"><h3 data-t="valu.coach.title">التدريب والتمكين</h3><div class="line"></div></div>
+    <p class="subhead-sub" data-t="valu.coach.sub">بناء القدرات لا يقل أهمية عن تحقيق الأرقام — جلسات تدريب مباشرة لفرق السفراء الجديدة.</p>
+    <div class="gallery reveal">
+      <div class="g-item"><img src="images/coach-01.jpg" alt="جلسة تدريب" data-alt-ar="جلسة تدريب" data-alt-en="Training session"></div>
+      <div class="g-item"><img src="images/coach-02.jpg" alt="تقديم على المسرح" data-alt-ar="تقديم على المسرح" data-alt-en="Presenting on stage"></div>
+      <div class="g-item"><img src="images/coach-03.jpg" alt="ورشة عمل" data-alt-ar="ورشة عمل" data-alt-en="Workshop"></div>
+      <div class="g-item"><img src="images/coach-04.jpg" alt="شرح تفصيلي" data-alt-ar="شرح تفصيلي" data-alt-en="Detailed briefing"></div>
+      <div class="g-item"><img src="images/coach-05.jpg" alt="عرض معايير الأداء" data-alt-ar="عرض معايير الأداء" data-alt-en="Presenting performance standards"></div>
+      <div class="g-item"><img src="images/coach-07.jpg" alt="تدريب جماعي" data-alt-ar="تدريب جماعي" data-alt-en="Group training"></div>
+      <div class="g-item"><img src="images/coach-08.jpg" alt="جلسة تدريب تفاعلية" data-alt-ar="جلسة تدريب تفاعلية" data-alt-en="Interactive training session"></div>
+      <div class="g-item"><img src="images/coach-09.jpg" alt="جلسة تدريب" data-alt-ar="جلسة تدريب" data-alt-en="Training session"></div>
+    </div>
+
+    <!-- North Coast -->
+    <div class="subhead reveal"><h3 data-t="valu.nc.title">عمليات الساحل الشمالي — صيف 2023</h3><div class="line"></div></div>
+    <p class="subhead-sub" data-t="valu.nc.sub">إدارة أكثر من 15 مندوب مبيعات عبر أهم القرى الساحلية على مدار الموسم.</p>
+    <div class="tag-cloud reveal">
+      <span class="tag tag-nc">Marina</span>
+      <span class="tag tag-nc">Porto Golf</span>
+      <span class="tag tag-nc">Marassi</span>
+      <span class="tag tag-nc">Telal</span>
+      <span class="tag tag-nc">Amwaj</span>
+      <span class="tag tag-nc">Ghazala Bay</span>
+      <span class="tag tag-nc">Caesar Bay</span>
+      <span class="tag tag-nc">Stella</span>
+      <span class="tag tag-nc">Hacienda Bay</span>
+      <span class="tag tag-nc">Almaza Bay</span>
+    </div>
+    <div class="gallery reveal" style="grid-template-columns:repeat(2,1fr);">
+      <div class="g-item"><img src="images/nc-01.jpg" alt="فريق valU × Porto Vacation Club" data-alt-ar="فريق valU × Porto Vacation Club" data-alt-en="valU × Porto Vacation Club team"></div>
+      <div class="g-item"><img src="images/nc-02.jpg" alt="العمل الميداني من الساحل" data-alt-ar="العمل الميداني من الساحل" data-alt-en="Field work from the coast" style="object-position: 20% center;"></div>
+    </div>
+
+    <!-- Media -->
+    <div class="subhead reveal"><h3 data-t="valu.media.title">حضور إعلامي</h3><div class="line"></div></div>
+    <div class="gallery reveal" style="grid-template-columns:repeat(3,1fr);">
+      <div class="g-item"><img src="images/media-01.jpg" alt="تصوير لقاء إعلامي — أكاديمية الشروق" data-alt-ar="تصوير لقاء إعلامي — أكاديمية الشروق" data-alt-en="Filming a media interview — Shorouk Academy"></div>
+      <div class="g-item"><img src="images/media-02.jpg" alt="لقاء إعلامي — أكاديمية الشروق" data-alt-ar="لقاء إعلامي — أكاديمية الشروق" data-alt-en="Media interview — Shorouk Academy"></div>
+      <div class="g-item"><img src="images/media-03.jpg" alt="لقاء إعلامي — أكاديمية الشروق" data-alt-ar="لقاء إعلامي — أكاديمية الشروق" data-alt-en="Media interview — Shorouk Academy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RED CRESCENT ============ -->
+<section class="rc-section" id="redcrescent">
+  <div class="wrap">
+    <div class="rc-crescent reveal" aria-hidden="true">
+      <svg viewBox="0 0 100 100" width="56" height="56">
+        <circle cx="50" cy="50" r="46" fill="none" stroke="var(--rc-red)" stroke-width="6"/>
+        <path d="M 62 20 A 32 32 0 1 0 62 80 A 25 25 0 1 1 62 20 Z" fill="var(--rc-red)"/>
+      </svg>
+    </div>
+    <div class="section-head reveal">
+      <span class="pin rc" data-t="rc.eyebrow">الهلال الأحمر المصري — قائد تطوعي</span>
+      <h2 data-t="rc.title">العمل الإنساني حين يستدعيه الواجب</h2>
+      <p data-t="rc.sub">قائد فريق تطوعي شارك في تنظيم بعض من أبرز الفعاليات الإنسانية والدبلوماسية التي استضافها الهلال الأحمر المصري.</p>
+    </div>
+
+    <div class="rc-highlight-grid">
+      <div class="reveal">
+        <div class="rc-events">
+          <div class="rc-event">
+            <div class="rc-event-date" data-t="rc.e1.date">6 ديسمبر 2023</div>
+            <div class="rc-event-body">
+              <h4 data-t="rc.e1.h">زيارة السيدة انتصار السيسي</h4>
+              <p data-t="rc.e1.p">من منظمي زيارة حرم رئيس الجمهورية لمقر الهلال الأحمر المصري بمدينة نصر.</p>
+            </div>
+          </div>
+          <div class="rc-event">
+            <div class="rc-event-date" data-t="rc.e2.date">17 يناير 2024</div>
+            <div class="rc-event-body">
+              <h4 data-t="rc.e2.h">زيارة Sigrid Kaag</h4>
+              <p data-t="rc.e2.p">من منظمي زيارة المنسقة الأممية الأقدم للشؤون الإنسانية إلى معبر رفح البري.</p>
+            </div>
+          </div>
+          <div class="rc-event">
+            <div class="rc-event-date" data-t="rc.e3.date">ديسمبر 2023</div>
+            <div class="rc-event-body">
+              <h4 data-t="rc.e3.h">اليوم العالمي للتطوع IVD2023</h4>
+              <p data-t="rc.e3.p">قائد فريق تنظيم الفعالية بمسرح الجلاء، نادي الهلال الأحمر المصري.</p>
+            </div>
+          </div>
+          <div class="rc-event">
+            <div class="rc-event-date" data-t="rc.e4.date">معبر رفح</div>
+            <div class="rc-event-body">
+              <h4 data-t="rc.e4.h">مركز الخدمات اللوجستية — العريش</h4>
+              <p data-t="rc.e4.p">تواجد ميداني ضمن فريق الهلال الأحمر المصري لدعم عمليات المساعدات الإنسانية على الحدود.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="rc-photo-main">
+          <img src="images/rc-sisi-group.jpg" alt="زيارة السيدة انتصار السيسي لمقر الهلال الأحمر المصري" data-alt-ar="زيارة السيدة انتصار السيسي لمقر الهلال الأحمر المصري" data-alt-en="Mrs. Intisar El-Sisi's visit to the Egyptian Red Crescent headquarters">
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery reveal" style="margin-top:40px;">
+      <div class="g-item"><img src="images/rc-sisi-01.jpg" alt="زيارة انتصار السيسي" data-alt-ar="زيارة انتصار السيسي" data-alt-en="Visit of Mrs. Intisar El-Sisi"></div>
+      <div class="g-item"><img src="images/rc-sisi-03-extra.jpg" alt="زيارة انتصار السيسي" data-alt-ar="زيارة انتصار السيسي" data-alt-en="Visit of Mrs. Intisar El-Sisi"></div>
+      <div class="g-item"><img src="images/rc-kaag-01.jpg" alt="زيارة Sigrid Kaag لمعبر رفح" data-alt-ar="زيارة Sigrid Kaag لمعبر رفح" data-alt-en="Sigrid Kaag's visit to the Rafah crossing"></div>
+      <div class="g-item"><img src="images/rc-kaag-02.jpg" alt="زيارة Sigrid Kaag لمعبر رفح" data-alt-ar="زيارة Sigrid Kaag لمعبر رفح" data-alt-en="Sigrid Kaag's visit to the Rafah crossing"></div>
+      <div class="g-item"><img src="images/rc-amal.jpg" alt="مع د. أمل إمام CEO الهلال الأحمر المصري" data-alt-ar="مع د. أمل إمام CEO الهلال الأحمر المصري" data-alt-en="With Dr. Amal Emam, CEO of the Egyptian Red Crescent"></div>
+      <div class="g-item"><img src="images/rc-ivd.jpg" alt="اليوم العالمي للتطوع" data-alt-ar="اليوم العالمي للتطوع" data-alt-en="International Volunteer Day"></div>
+      <div class="g-item"><img src="images/rc-rafah-01.jpg" alt="بوابة معبر رفح البري" data-alt-ar="بوابة معبر رفح البري" data-alt-en="Rafah land crossing gate"></div>
+      <div class="g-item"><img src="images/rc-rafah-02.jpg" alt="مركز الخدمات اللوجستية العريش" data-alt-ar="مركز الخدمات اللوجستية العريش" data-alt-en="El Arish Logistics Services Center"></div>
+      <div class="g-item"><img src="images/rc-rafah-03.jpg" alt="فريق الهلال الأحمر في العريش" data-alt-ar="فريق الهلال الأحمر في العريش" data-alt-en="Red Crescent team in El Arish" style="object-position: 92% center;"></div>
+      <div class="g-item"><img src="images/rc-rafah-04.jpg" alt="فريق الهلال الأحمر على الحدود" data-alt-ar="فريق الهلال الأحمر على الحدود" data-alt-en="Red Crescent team at the border"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ SKILLS & EDUCATION ============ -->
+<!-- ============ MBA GRADUATION ============ -->
+<section class="mba-sec" id="mba">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="pin" data-t="mba.eyebrow">Education</span>
+      <h2 data-t="mba.title">Master of Business Administration</h2>
+      <p data-t="mba.sub">Capital University · Class of 2026 — moments from the graduation ceremony.</p>
+    </div>
+    <div class="mba-facts reveal">
+      <div class="mba-fact"><div class="l" data-t="mba.f1.l">Degree</div><div class="v" data-t="mba.f1.v">Master of Business Administration (MBA)</div></div>
+      <div class="mba-fact"><div class="l" data-t="mba.f2.l">University</div><div class="v" data-t="mba.f2.v">Capital University — Faculty of Commerce &amp; Business Administration</div></div>
+      <div class="mba-fact"><div class="l" data-t="mba.f3.l">Graduated</div><div class="v" data-t="mba.f3.v">2026</div></div>
+    </div>
+    <div class="mba-grid">
+      <figure class="mba-item mba-a reveal"><img src="images/mba-presentation.jpg" alt="Receiving the Certificate of Achievement and commemorative shield" data-alt-ar="استلام شهادة الإنجاز ودرع التكريم" data-alt-en="Receiving the Certificate of Achievement and commemorative shield" loading="lazy"><figcaption data-t="mba.c1">Receiving the Certificate of Achievement and commemorative shield</figcaption></figure>
+      <figure class="mba-item mba-b reveal"><img src="images/mba-portrait.jpg" alt="Graduation portrait, Class of 2026" data-alt-ar="صورة التخرج، دفعة 2026" data-alt-en="Graduation portrait, Class of 2026" loading="lazy"><figcaption data-t="mba.c2">Class of 2026</figcaption></figure>
+      <figure class="mba-item mba-c reveal"><img src="images/mba-stage.jpg" alt="On stage at the graduation ceremony" data-alt-ar="على المسرح في حفل التخرج" data-alt-en="On stage at the graduation ceremony" loading="lazy"><figcaption data-t="mba.c3">On stage</figcaption></figure>
+      <figure class="mba-item mba-d reveal"><img src="images/mba-podium.jpg" alt="At the podium during the ceremony" data-alt-ar="على المنصة أثناء الحفل" data-alt-en="At the podium during the ceremony" loading="lazy"><figcaption data-t="mba.c4">At the podium</figcaption></figure>
+      <figure class="mba-item mba-e reveal"><img src="images/mba-moment.jpg" alt="A moment on stage with university officials" data-alt-ar="لحظة على المسرح مع قيادات الجامعة" data-alt-en="A moment on stage with university officials" loading="lazy"><figcaption data-t="mba.c5">A moment on stage</figcaption></figure>
+      <figure class="mba-item mba-f reveal"><img src="images/mba-certificate.jpg" alt="MBA Certificate of Achievement and commemorative shield" data-alt-ar="شهادة الإنجاز ودرع التكريم" data-alt-en="MBA Certificate of Achievement and commemorative shield" loading="lazy"><figcaption data-t="mba.c6">Certificate of Achievement &amp; commemorative shield</figcaption></figure>
+      <figure class="mba-item mba-g reveal"><img src="images/mba-cohort.jpg" alt="With fellow graduates, Graduate Studies MBA | DBA" data-alt-ar="مع زملاء الدفعة، الدراسات العليا MBA | DBA" data-alt-en="With fellow graduates, Graduate Studies MBA | DBA" loading="lazy"><figcaption data-t="mba.c7">With fellow graduates — Graduate Studies, MBA | DBA</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="pin" data-t="skills.eyebrow">المهارات والتعليم</span>
+      <h2 data-t="skills.title">أدوات القيادة والتنفيذ</h2>
+    </div>
+
+    <div class="skills-grid reveal">
+      <div class="skill-card">
+        <h4 data-t="skills.c1.h">القيادة والإدارة</h4>
+        <ul>
+          <li data-t="skills.c1.i1">بناء وقيادة فرق المبيعات</li>
+          <li data-t="skills.c1.i2">إدارة مؤشرات الأداء ومتابعة الإنجاز</li>
+          <li data-t="skills.c1.i3">التدريب والتطوير وبناء القدرات</li>
+          <li data-t="skills.c1.i4">إدارة عمليات متعددة المواقع والمدن</li>
+          <li data-t="skills.c1.i5">التنسيق بين الفرق متعددة التخصصات</li>
+          <li data-t="skills.c1.i6">إدارة عمليات المبيعات</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h4 data-t="skills.c2.h">المبيعات وتطوير الأعمال</h4>
+        <ul>
+          <li data-t="skills.c2.i1">مبيعات B2B وB2C</li>
+          <li data-t="skills.c2.i2">اكتساب وتفعيل العملاء</li>
+          <li data-t="skills.c2.i3">التوسع في الأسواق والنمو</li>
+          <li data-t="skills.c2.i4">استراتيجية المبيعات والتنفيذ</li>
+          <li data-t="skills.c2.i5">التفاوض وإغلاق الصفقات</li>
+          <li data-t="skills.c2.i6">الاحتفاظ بالعملاء وإعادة التفعيل</li>
+          <li data-t="skills.c2.i7">برامج السفراء والحرم الجامعي</li>
+          <li data-t="skills.c2.i8">إدارة المبيعات الميدانية والتليسيلز</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h4 data-t="skills.c3.h">الأدوات والتحليلات</h4>
+        <ul>
+          <li data-t="skills.c3.i1">Excel وGoogle Sheets المتقدم</li>
+          <li data-t="skills.c3.i2">تقارير المبيعات والأداء</li>
+          <li data-t="skills.c3.i3">تحليل البيانات ولوحات KPI</li>
+          <li data-t="skills.c3.i4">تحليلات أداء العملاء والمبيعات</li>
+          <li data-t="skills.c3.i5">حزمة Microsoft Office</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="subhead reveal"><h3 data-t="skills.edu.title">التعليم</h3><div class="line"></div></div>
+    <div class="edu-row reveal">
+      <div class="edu-card">
+        <div class="deg" data-t="skills.edu1.deg">ماجستير إدارة الأعمال (MBA)</div>
+        <div class="inst">Capital University, Cairo</div>
+        <span class="yr" data-t="skills.edu1.yr">مكتمل 2026</span>
+      </div>
+      <div class="edu-card">
+        <div class="deg" data-t="skills.edu2.deg">بكالوريوس إدارة الأعمال</div>
+        <div class="inst">Future Academy, Cairo</div>
+        <span class="yr" data-t="skills.edu2.yr">تخرج 2018</span>
+      </div>
+    </div>
+
+    <div class="lang-row reveal">
+      <div class="lang-item"><b data-t="skills.lang.ar.name">العربية</b> — <span data-t="skills.lang.ar.level">اللغة الأم</span></div>
+      <div class="lang-item"><b data-t="skills.lang.en.name">الإنجليزية</b> — <span data-t="skills.lang.en.level">احترافية كاملة</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA / FOOTER ============ -->
+<footer id="site-footer">
+  <section class="cta-section">
+    <div class="wrap">
+      <span class="pin gold" style="justify-content:center" data-t="cta.eyebrow">لنتحدث</span>
+      <h2 data-t="cta.title">دائمًا منفتح على فرص قيادة نمو حقيقي</h2>
+      <p data-t="cta.sub">Cairo, Egypt · khaledwagdy96@gmail.com · 01156910186</p>
+      <div class="cta-buttons">
+        <a class="btn btn-primary" href="https://linkedin.com/in/khaled-wagdy-569687239" target="_blank" rel="noopener">
+          <span data-t="cta.btn1">تواصل عبر لينكدإن</span>
+        </a>
+        <a class="btn btn-ghost" href="mailto:khaledwagdy96@gmail.com">
+          <span data-t="cta.btn2">راسلني على الإيميل</span>
+        </a>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Khaled Wagdy — Sales Manager, Cairo, Egypt</span>
+        <span data-t="cta.updated">© 2026</span>
+      </div>
+    </div>
+  </section>
+</footer>
+
+<script>
+/* ============================================================
+   TRANSLATIONS
+   ============================================================ */
+const translations = {
+  ar: {
+    "hero.eyebrow":"القاهرة، مصر — قيادة مبيعات",
+    "nav.mba":"الماجستير",
+    "mba.eyebrow":"التعليم","mba.title":"ماجستير إدارة الأعمال",
+    "mba.sub":"جامعة العاصمة (Capital University) — دفعة 2026. لحظات من حفل التخرج.",
+    "mba.f1.l":"الدرجة","mba.f1.v":"ماجستير إدارة الأعمال (MBA)",
+    "mba.f2.l":"الجامعة","mba.f2.v":"جامعة العاصمة — كلية التجارة وإدارة الأعمال",
+    "mba.f3.l":"التخرج","mba.f3.v":"2026",
+    "mba.c1":"استلام شهادة الإنجاز ودرع التكريم","mba.c2":"دفعة 2026","mba.c3":"على المسرح","mba.c4":"على المنصة",
+    "mba.c5":"لحظة على المسرح","mba.c6":"شهادة الإنجاز ودرع التكريم","mba.c7":"مع زملاء الدفعة — الدراسات العليا MBA | DBA",
+    "nav.home":"الرئيسية","nav.journey":"المسيرة","nav.projects":"المشاريع","nav.recognition":"التقدير","nav.volunteer":"التطوع","nav.skills":"المهارات","nav.cta":"لنتحدث",
+    "hero.cta3":"استعرض الخدمات",
+    "hero.svc1":"قيادة فرق مبيعات","hero.svc2":"تصميم مناطق عمل","hero.svc3":"برامج سفراء وتفعيل","hero.svc4":"تدريب وتطوير فرق",
+    "mv.eyebrow":"الرسالة والرؤية","mv.title":"ليه بعمل اللي بعمله",
+    "mv.mission.tag":"MISSION","mv.mission.h":"الرسالة",
+    "mv.mission.p":"أبني فرق مبيعات قادرة تحوّل أي استراتيجية لنمو حقيقي مقاس بالأرقام — من خلال أنظمة عمل واضحة، وقيادة تفهم اختلاف الناس بدل ما تفرض عليهم قالب واحد.",
+    "mv.vision.tag":"VISION","mv.vision.h":"الرؤية",
+    "mv.vision.p":"أبقى مرجع موثوق في بناء وتوسيع فرق المبيعات في السوق المصري — قائد يُطلب رأيه مش بس نتايجه، وتترك بصمة أنظمة تفضل شغالة حتى بعد ما يتغير الأشخاص.",
+    "believe.eyebrow":"ما أؤمن به",
+    "believe.quote":"مفيش موظف <span class=\"hl\">عاجز</span> عن أداء دوره كويس؛ أحيانًا هو محتاج بس التوجيه الصح، الدعم، والمحاسبة. القيادة مش مقاس واحد يناسب الكل — الناس بتفكر وبتتعلم وبتستجيب بطرق مختلفة. دور القائد إنه يفهم الفروق دي، يطلق إمكانيات كل شخص، ويميّز بين اللي بيسعى يوصل لأبعد من كده واللي مكتفي إنه يحقق المطلوب بس.",
+    "believe.attr":"— خالد وجدي",
+    "believe.i1.h":"لا يوجد موظف عاجز","believe.i1.p":"كل شخص قادر على الأداء الجيد لو حصل على التوجيه والدعم والمحاسبة الصح.",
+    "believe.i2.h":"القيادة مش مقاس واحد","believe.i2.p":"الناس بتفكر وبتتعلم وبتستجيب بطرق مختلفة، فطريقة التعامل لازم تختلف باختلافهم.",
+    "believe.i3.h":"اعرف مين بيسعى لأبعد","believe.i3.p":"دور القائد إنه يميّز بين اللي بيسعى يوصل لأبعد واللي مكتفي بتحقيق المطلوب بس.",
+    "work.eyebrow":"أسلوب العمل","work.title":"إطار عملي بيتكرر في كل دور قدته",
+    "work.s1.h":"فهم","work.s1.p":"السوق · العميل · الفريق",
+    "work.s2.h":"هيكلة","work.s2.p":"المناطق · الأدوار · المؤشرات",
+    "work.s3.h":"تنفيذ","work.s3.p":"الميداني · التليسيلز · الشراكات",
+    "work.s4.h":"قياس","work.s4.p":"الأداء · التحويل · الإيرادات",
+    "work.s5.h":"توسّع","work.s5.p":"الفريق · العمليات · السوق",
+    "case.eyebrow":"دراسة حالة مميزة","case.title":"نموذج التقسيم الجغرافي لمناطق المبيعات",
+    "case.sub":"إزاي حوّلت فريق مبيعات مبعثر جغرافيًا إلى نظام مناطق متوازن قابل للقياس، خلال أقل من 90 يوم.",
+    "case.meta1.l":"الدور","case.meta1.v":"Sales Manager",
+    "case.meta2.l":"النطاق","case.meta2.v":"القاهرة الكبرى، الجيزة، الإسكندرية",
+    "case.meta3.l":"النتيجة","case.meta3.v":"نمو ×27 خلال 90 يومًا",
+    "case.s1.label":"التحدي","case.s1.h":"فريق مبيعات بيتوسّع بسرعة من غير خريطة عمل واضحة",
+    "case.s1.p":"عند التعيين في مارس 2026، كان المطلوب بناء فريق مبيعات ميداني وتليسيلز من الصفر يغطي القاهرة الكبرى والإسكندرية. من غير تقسيم واضح للمسؤوليات الجغرافية، أي فريق بيكبر بالسرعة دي معرّض لتداخل الجهود وصعوبة قياس أداء كل منطقة بشكل مستقل.",
+    "case.s2.label":"الأسلوب","case.s2.h":"تصميم نظام مناطق حول نقاط مركزية",
+    "case.s2.p":"صمّمت تقسيمًا جغرافيًا (Territory Mapping) يقسّم القاهرة الكبرى والجيزة والإسكندرية إلى 11 منطقة عمل متوازنة، كل منطقة مبنية حول نقطة مركزية تغطي عدة أحياء مجاورة.",
+    "case.s3.label":"التنفيذ","case.s3.h":"بناء ثلاثة فرق تشتغل على نفس الخريطة",
+    "case.s3.p":"فريق ميداني لتفعيل الشركاء وتدريب الفروع، فريق تليسيلز لتفعيل العملاء غير النشطين، وبرنامج سفراء طلابي (200+ سفير) لاكتساب العملاء عبر الجامعات. كل فريق عارف منطقته ومسؤول عن نتيجتها.",
+    "case.s4.label":"النتيجة","case.s4.h":"نمو ×27 في قاعدة المستخدمين خلال 90 يومًا",
+    "case.s4.p":"قاعدة المستخدمين نمت من 1,800 لحوالي 50,000 خلال أبريل ليونيو 2026 — نمو بمعدل ×27 خلال 90 يومًا، مع تفعيل أكثر من 2,000 فرع شريك.",
+    "hero.tagline":"قائد تطوير أعمال ومبيعات | توسيع الفرق والإيرادات ونمو العملاء",
+    "hero.meta1":"Sales Manager @ Quick Discount App",
+    "hero.meta2":"+10 سنوات خبرة",
+    "hero.meta3":"نمو B2B وB2C",
+    "hero.cta1":"تواصل على لينكدإن",
+    "hero.cta2":"استعرض المسيرة المهنية",
+    "hero.phototag":"القاهرة، مصر",
+    "hero.scroll":"مرر للأسفل",
+    "impact.l1":"صافي ربح (ج.م) عبر برنامج السفراء",
+    "impact.l2":"سفير تم تجنيدهم وتدريبهم",
+    "impact.l3":"فرع شريك تم تفعيله وتدريبه",
+    "impact.l4":"عميل جديد — برنامج شباب valU",
+    "impact.l5":"جامعة على مستوى مصر",
+
+    "journey.eyebrow":"المسيرة المهنية",
+    "journey.title":"من البيع المباشر إلى قيادة فرق على مستوى الجمهورية",
+    "journey.sub":"عشر سنوات من النمو المتدرج عبر التجزئة الفاخرة، التكنولوجيا المالية، والشركات الناشئة سريعة النمو.",
+    "journey.qd.date":"مارس 2026 — حتى الآن",
+    "journey.qd.badge":"القيادة الحالية",
+    "journey.qd.intro":"قيادة ثلاثة فرق متكاملة مسؤولة عن اكتساب العملاء والشراكات التجارية والتفعيل الرقمي على مستوى القاهرة الكبرى والإسكندرية.",
+    "journey.qd.li1.h":"برنامج سفراء الشباب — ",
+    "journey.qd.li1.p":"قيادة وإدارة شبكة تضم أكثر من 200 سفير طلابي عبر جامعات مصر، مع برامج تدريب شاملة أدّت لزيادة قاعدة العملاء 25 ضعفًا خلال أول 3 أشهر.",
+    "journey.qd.li2.h":"فريق المبيعات الميداني — ",
+    "journey.qd.li2.p":"بناء وتوسيع فريق ميداني من الصفر لإدارة أكثر من 2,000 فرع شريك عبر القاهرة الكبرى والإسكندرية في قطاعات المطاعم والمقاهي والرعاية الصحية والترفيه.",
+    "journey.qd.li3.h":"فريق التليسيلز — ",
+    "journey.qd.li3.p":"بناء فريق تليسيلز من الصفر وتصميم برامج تدريبية لتفعيل العملاء غير النشطين وزيادة الاشتراكات المدفوعة والإيرادات.",
+    "journey.valu4.role":"Program Manager — Youth Engagement",
+    "journey.valu4.p1":"قيادة وتوسيع أكبر برنامج سفراء جامعي في مصر منذ إطلاقه في 2024. تجنيد وتدريب وإدارة أكثر من 750 سفيرًا عبر أهم الجامعات الحكومية والخاصة.",
+    "journey.valu4.li1":"استقطاب 63,673 عميلًا جديدًا خلال أول عامين",
+    "journey.valu4.li2":"تحقيق حجم تمويلات تجاوز 554.5 مليون جنيه",
+    "journey.valu4.li3":"إتمام أكثر من 61,481 عملية تمويل",
+    "journey.valu4.li4":"صافي ربح 58.6 مليون جنيه خلال أول عامين",
+    "journey.valu4.li5":"تخطيط وقيادة فعاليات تفعيل جامعية واسعة النطاق على مستوى الجمهورية",
+    "journey.valu3.role":"Sales Operations Supervisor",
+    "journey.valu3.p1":"قيادة فرق تفعيل المبيعات والتمويل العقاري خلال موسم الساحل الشمالي 2023، بإشراف يومي على الأداء ومؤشرات الفريق عبر أكثر من 15 موقعًا مميزًا.",
+    "journey.valu3.li1":"Marassi · Marina · Porto Golf · Hacienda Bay · Telal · Amwaj · Almaza Bay · Ghazala Bay · Caesar Bay · Stella",
+    "journey.valu3.li2":"تحقيق الفريق لأعلى رقم مبيعات في تاريخ الشركة بالساحل الشمالي، مع تقدير رسمي للأداء المتميز",
+    "journey.valu2.role":"Team Leader — Field Sales",
+    "journey.valu2.p1":"ترقية لمنصب Team Leader، بإدارة عمليات المبيعات عبر أهم مواقع الجيزة الاستراتيجية، ومتابعة مؤشرات الأداء وضمان استمرارية العمل وسرعة حل مشاكل العملاء.",
+    "journey.valu2.li1":"Mall of Arabia · Smart Village · أول فرع Sha2lbaz لـ valU · نادي الأهلي الشيخ زايد · S Club · IKEA · Hyper One · Dandy Mall",
+    "journey.valu1.role":"Sales Agent",
+    "journey.valu1.p1":"تصدّر الأداء في تفعيل العملاء على مستوى الجمهورية عام 2022، بتفعيل شخصي لـ 4,095 عميلًا خلال العام — أعلى رقم فردي في الشركة. حصل على لقب Top Customer Activator وجائزة أداء بقيمة 250,000 جنيه تقديرًا لهذا الإنجاز الاستثنائي ومساهمته في نمو قاعدة العملاء.",
+    "journey.valu1.badge":"🏆 Top Customer Activation Performer — valU 2022",
+    "journey.azadea.role":"Sales Associate",
+    "journey.azadea.p1":"مبيعات تجزئة فاخرة B2C في بيئة عالية الحركة، مع مسؤوليات إدارة المخزون والمنتج.",
+
+    "qd.eyebrow":"القيادة الحالية — Quick Discount App",
+    "qd.title":"قيادة ثلاثة فرق نمو من الصفر خلال أشهر معدودة",
+    "qd.sub":"القاهرة الكبرى والإسكندرية — ثلاث محاور نمو متكاملة، فريق واحد متماسك.",
+    "qd.p1":"صمّمت تقسيمًا جغرافيًا لمناطق العمل (Territory Mapping) لتوزيع فريق المبيعات بشكل متوازن على مستوى القاهرة الكبرى والإسكندرية — كل منطقة تُدار حول نقطة مركزية تغطي عدة أحياء، لضمان تغطية عادلة وكفاءة تشغيلية أعلى.",
+    "qd.pillar1.label":"سفير طلابي",
+    "qd.pillar1.h":"برنامج سفراء الشباب",
+    "qd.pillar1.p":"قيادة وإدارة شبكة سفراء طلابية عبر جامعات مصر، ببرامج تدريب شاملة على مميزات التطبيق وأساليب الترويج الفعّالة.",
+    "qd.pillar1.tag":"×25 نمو في قاعدة العملاء خلال 3 أشهر",
+    "qd.pillar2.label":"فرع شريك",
+    "qd.pillar2.h":"فريق المبيعات الميداني",
+    "qd.pillar2.p":"بناء فريق ميداني من الصفر لتفعيل الشركاء وتدريب الفروع وحل مشاكل العملاء عبر القاهرة الكبرى والإسكندرية.",
+    "qd.pillar2.tag":"مطاعم · مقاهي · رعاية صحية · ترفيه",
+    "qd.pillar3.label":"تفعيل واستبقاء",
+    "qd.pillar3.h":"فريق التليسيلز",
+    "qd.pillar3.p":"بناء فريق تليسيلز من الصفر لتفعيل العملاء غير النشطين وزيادة معدلات التحويل عبر أحدث العروض وتحديثات المنصة.",
+    "qd.pillar3.tag":"اشتراكات مدفوعة وخدمات مميزة",
+    "qd.growth.label":"نمو قاعدة المستخدمين (أبريل – يونيو 2026)",
+    "qd.growth.value":"1,800 → ~50,000",
+    "qd.growth.delta":"نمو بمعدل ×27 خلال 90 يومًا",
+    "qd.map.caption":"11 Territory جغرافي عبر القاهرة الكبرى والجيزة والإسكندرية — كل منطقة تضم عدة أحياء حول نقطة مركزية واحدة",
+
+    "valu.eyebrow":"valU — EFG Hermes FinTech",
+    "valu.title":"قيادة أكبر برنامج سفراء شبابي على مستوى الجمهورية",
+    "valu.sub":"من مندوب مبيعات إلى قائد برنامج وطني — خمس سنوات من النمو المتواصل داخل فريق واحد.",
+    "valu.g.cap1":"تجمع فريق برنامج السفراء",
+    "valu.uni.title":"التواجد الجامعي",
+    "valu.uni.sub":"تفعيل مباشر داخل أكبر الجامعات الحكومية والخاصة على مستوى مصر.",
+    "valu.tag.alex":"جامعة الإسكندرية","valu.tag.ain":"جامعة عين شمس","valu.tag.helwan":"جامعة حلوان",
+    "valu.tag.auc":"AUC","valu.tag.guc":"GUC","valu.tag.must":"MUST",
+    "valu.tag.sadat":"أكاديمية السادات","valu.tag.shorouk":"أكاديمية الشروق","valu.tag.cic":"CIC",
+    "valu.tag.eslsca":"ESLSCA","valu.tag.nile":"Nile University","valu.tag.herts":"University of Hertfordshire",
+    "valu.tag.aast":"AAST — Dokki","valu.tag.sv":"AAST — Smart Village","valu.tag.sheraton":"AAST — Sheraton",
+    "valu.exh.title":"المعارض والفعاليات الكبرى",
+    "valu.exh.lm":"Le Marché — على مدار 4 سنوات",
+    "valu.exh.other":"LA Market · Ceramica Market · Insomnia وفعاليات أخرى",
+    "valu.cert.title":"شهادات التقدير",
+    "valu.cert.sub":"ثلاث سنوات متتالية من التقدير الرسمي من إدارة valU.",
+    "valu.cert1.name":"Top Achiever","valu.cert1.desc":"أعلى نسبة مبيعات محققة على مستوى مصر لعام 2022.",
+    "valu.cert2.name":"The Summer Ninja","valu.cert2.desc":"قيادة حملة الصيف وعمليات الساحل الشمالي 2023.",
+    "valu.cert3.name":"Above and Beyond","valu.cert3.desc":"قيادة برنامج الشباب (Youth Program) لعام 2024 بتميز.",
+    "valu.coach.title":"التدريب والتمكين",
+    "valu.coach.sub":"بناء القدرات لا يقل أهمية عن تحقيق الأرقام — جلسات تدريب مباشرة لفرق السفراء الجديدة.",
+    "valu.nc.title":"عمليات الساحل الشمالي — صيف 2023",
+    "valu.nc.sub":"إدارة أكثر من 15 مندوب مبيعات عبر أهم القرى الساحلية على مدار الموسم.",
+    "valu.media.title":"حضور إعلامي",
+
+    "rc.eyebrow":"الهلال الأحمر المصري — قائد تطوعي",
+    "rc.title":"العمل الإنساني حين يستدعيه الواجب",
+    "rc.sub":"قائد فريق تطوعي شارك في تنظيم بعض من أبرز الفعاليات الإنسانية والدبلوماسية التي استضافها الهلال الأحمر المصري.",
+    "rc.e1.h":"زيارة السيدة انتصار السيسي",
+    "rc.e1.date":"6 ديسمبر 2023",
+    "rc.e1.p":"من منظمي زيارة حرم رئيس الجمهورية لمقر الهلال الأحمر المصري بمدينة نصر.",
+    "rc.e2.h":"زيارة Sigrid Kaag",
+    "rc.e2.date":"17 يناير 2024",
+    "rc.e2.p":"من منظمي زيارة المنسقة الأممية الأقدم للشؤون الإنسانية إلى معبر رفح البري.",
+    "rc.e3.date":"ديسمبر 2023",
+    "rc.e3.h":"اليوم العالمي للتطوع IVD2023",
+    "rc.e3.p":"قائد فريق تنظيم الفعالية بمسرح الجلاء، نادي الهلال الأحمر المصري.",
+    "rc.e4.date":"معبر رفح",
+    "rc.e4.h":"مركز الخدمات اللوجستية — العريش",
+    "rc.e4.p":"تواجد ميداني ضمن فريق الهلال الأحمر المصري لدعم عمليات المساعدات الإنسانية على الحدود.",
+
+    "skills.eyebrow":"المهارات والتعليم",
+    "skills.title":"أدوات القيادة والتنفيذ",
+    "skills.c1.h":"القيادة والإدارة",
+    "skills.c1.i1":"بناء وقيادة فرق المبيعات","skills.c1.i2":"إدارة مؤشرات الأداء ومتابعة الإنجاز","skills.c1.i3":"التدريب والتطوير وبناء القدرات","skills.c1.i4":"إدارة عمليات متعددة المواقع والمدن","skills.c1.i5":"التنسيق بين الفرق متعددة التخصصات","skills.c1.i6":"إدارة عمليات المبيعات",
+    "skills.c2.h":"المبيعات وتطوير الأعمال",
+    "skills.c2.i1":"مبيعات B2B وB2C","skills.c2.i2":"اكتساب وتفعيل العملاء","skills.c2.i3":"التوسع في الأسواق والنمو","skills.c2.i4":"استراتيجية المبيعات والتنفيذ","skills.c2.i5":"التفاوض وإغلاق الصفقات","skills.c2.i6":"الاحتفاظ بالعملاء وإعادة التفعيل","skills.c2.i7":"برامج السفراء والحرم الجامعي","skills.c2.i8":"إدارة المبيعات الميدانية والتليسيلز",
+    "skills.c3.h":"الأدوات والتحليلات",
+    "skills.c3.i1":"Excel وGoogle Sheets المتقدم","skills.c3.i2":"تقارير المبيعات والأداء","skills.c3.i3":"تحليل البيانات ولوحات KPI","skills.c3.i4":"تحليلات أداء العملاء والمبيعات","skills.c3.i5":"حزمة Microsoft Office",
+    "skills.edu.title":"التعليم",
+    "skills.edu1.deg":"ماجستير إدارة الأعمال (MBA)","skills.edu1.yr":"مكتمل 2026",
+    "skills.edu2.deg":"بكالوريوس إدارة الأعمال","skills.edu2.yr":"تخرج 2018",
+    "skills.lang.ar.name":"العربية","skills.lang.ar.level":"اللغة الأم",
+    "skills.lang.en.name":"الإنجليزية","skills.lang.en.level":"احترافية كاملة",
+
+    "cta.eyebrow":"لنتحدث",
+    "cta.title":"دائمًا منفتح على فرص قيادة نمو حقيقي",
+    "cta.sub":"Cairo, Egypt · khaledwagdy96@gmail.com · 01156910186",
+    "cta.btn1":"تواصل عبر لينكدإن",
+    "cta.btn2":"راسلني على الإيميل",
+    "cta.updated":"© 2026"
+  },
+  en: {
+    "hero.eyebrow":"Cairo, Egypt — Sales Leadership",
+    "nav.mba":"MBA",
+    "mba.eyebrow":"Education","mba.title":"Master of Business Administration",
+    "mba.sub":"Capital University · Class of 2026 — moments from the graduation ceremony.",
+    "mba.f1.l":"Degree","mba.f1.v":"Master of Business Administration (MBA)",
+    "mba.f2.l":"University","mba.f2.v":"Capital University — Faculty of Commerce & Business Administration",
+    "mba.f3.l":"Graduated","mba.f3.v":"2026",
+    "mba.c1":"Receiving the Certificate of Achievement and commemorative shield","mba.c2":"Class of 2026","mba.c3":"On stage","mba.c4":"At the podium",
+    "mba.c5":"A moment on stage","mba.c6":"Certificate of Achievement & commemorative shield","mba.c7":"With fellow graduates — Graduate Studies, MBA | DBA",
+    "nav.home":"Home","nav.journey":"Journey","nav.projects":"Projects","nav.recognition":"Recognition","nav.volunteer":"Volunteer","nav.skills":"Skills","nav.cta":"Let's Talk",
+    "hero.cta3":"View Services",
+    "hero.svc1":"Sales Team Leadership","hero.svc2":"Territory Design","hero.svc3":"Ambassador & Activation Programs","hero.svc4":"Team Training & Development",
+    "mv.eyebrow":"Mission & Vision","mv.title":"Why I do what I do",
+    "mv.mission.tag":"MISSION","mv.mission.h":"Mission",
+    "mv.mission.p":"I build sales teams capable of turning any strategy into growth measured in real numbers — through clear operating systems and leadership that understands people's differences instead of forcing one mold on everyone.",
+    "mv.vision.tag":"VISION","mv.vision.h":"Vision",
+    "mv.vision.p":"To become a trusted reference in building and scaling sales teams in the Egyptian market — a leader whose opinion is sought, not just their results, leaving behind systems that keep working even as people change.",
+    "believe.eyebrow":"What I Believe",
+    "believe.quote":"I believe no employee is <span class=\"hl\">incapable</span> of performing their role well; sometimes, they simply need the right direction, support, and accountability. Leadership is not one-size-fits-all — people think, learn, and respond differently. The leader's role is to understand those differences, unlock each person's potential, and distinguish between those who strive to go further and those who are content to simply meet expectations.",
+    "believe.attr":"— Khaled Wagdy",
+    "believe.i1.h":"No one is incapable","believe.i1.p":"Everyone can perform well with the right direction, support, and accountability.",
+    "believe.i2.h":"Leadership isn't one-size-fits-all","believe.i2.p":"People think, learn, and respond differently, so how you lead each person has to differ too.",
+    "believe.i3.h":"Know who's striving for more","believe.i3.p":"A leader's role is to distinguish between those who strive to go further and those content to simply meet expectations.",
+    "work.eyebrow":"How I Work","work.title":"A framework that repeats across every role I've led",
+    "work.s1.h":"Understand","work.s1.p":"Market · Customer · Team",
+    "work.s2.h":"Structure","work.s2.p":"Territories · Roles · KPIs",
+    "work.s3.h":"Execute","work.s3.p":"Field · Telesales · Partnerships",
+    "work.s4.h":"Measure","work.s4.p":"Performance · Conversion · Revenue",
+    "work.s5.h":"Scale","work.s5.p":"People · Process · Market",
+    "case.eyebrow":"Featured Case Study","case.title":"Geographic Sales Territory Model",
+    "case.sub":"How I turned a geographically scattered sales team into a balanced, measurable territory system in under 90 days.",
+    "case.meta1.l":"Role","case.meta1.v":"Sales Manager",
+    "case.meta2.l":"Scope","case.meta2.v":"Greater Cairo, Giza, Alexandria",
+    "case.meta3.l":"Outcome","case.meta3.v":"27x growth in 90 days",
+    "case.s1.label":"The Challenge","case.s1.h":"A sales team scaling fast with no clear territory map",
+    "case.s1.p":"Upon joining in March 2026, the task was building a field sales and telesales team from zero covering Greater Cairo and Alexandria. Without a clear division of geographic responsibility, a team scaling this fast risks overlapping effort and no way to measure each area's performance independently.",
+    "case.s2.label":"The Approach","case.s2.h":"Designing a territory system built around center points",
+    "case.s2.p":"I designed a geographic territory mapping system dividing Greater Cairo, Giza, and Alexandria into 11 balanced work areas, each built around a center point covering several neighboring districts.",
+    "case.s3.label":"The Execution","case.s3.h":"Building three teams operating on the same map",
+    "case.s3.p":"A Field Sales team for partner activation and branch training, a Telesales team for reactivating inactive customers, and a student ambassador program (200+ ambassadors) for university-based acquisition. Every team knows its territory and owns its outcome.",
+    "case.s4.label":"The Outcome","case.s4.h":"27x growth in the user base within 90 days",
+    "case.s4.p":"The user base grew from 1,800 to roughly 50,000 between April and June 2026 — 27x growth within 90 days, alongside activating 2,000+ partner branches.",
+    "hero.tagline":"Sales & Business Development Leader | Scaling Teams, Revenue & Customer Growth",
+    "hero.meta1":"Sales Manager @ Quick Discount App",
+    "hero.meta2":"10+ Years Experience",
+    "hero.meta3":"B2B & B2C Growth",
+    "hero.cta1":"Connect on LinkedIn",
+    "hero.cta2":"View Career Journey",
+    "hero.phototag":"Cairo, Egypt",
+    "hero.scroll":"SCROLL",
+    "impact.l1":"EGP Net Profit via Ambassador Program",
+    "impact.l2":"Ambassadors Recruited & Trained",
+    "impact.l3":"Partner Branches Activated & Trained",
+    "impact.l4":"New Customers — valU Youth Program",
+    "impact.l5":"Universities Nationwide",
+
+    "journey.eyebrow":"Career Journey",
+    "journey.title":"From Direct Selling to Nationwide Team Leadership",
+    "journey.sub":"Ten years of progressive growth across premium retail, fintech, and fast-growth startup environments.",
+    "journey.qd.date":"March 2026 — Present",
+    "journey.qd.badge":"Current Role",
+    "journey.qd.intro":"Leading three integrated teams responsible for customer acquisition, merchant partnerships, and digital activation across Greater Cairo and Alexandria.",
+    "journey.qd.li1.h":"Youth Program Ambassadors — ",
+    "journey.qd.li1.p":"Led and managed a network of more than 200 Student Ambassadors across universities in Egypt, delivering comprehensive training programs that drove a 25× increase in the customer base within the first three months.",
+    "journey.qd.li2.h":"Field Sales Team — ",
+    "journey.qd.li2.p":"Established and scaled a Field Sales Team from the ground up, managing training and operational enablement of more than 2,000 partner branches across Greater Cairo and Alexandria — restaurants, cafés, healthcare, entertainment, and more.",
+    "journey.qd.li3.h":"Telesales Team — ",
+    "journey.qd.li3.p":"Built a Telesales team from the ground up, driving reactivation campaigns for inactive users and increasing revenue through paid subscription and premium service sales.",
+    "journey.valu4.role":"Program Manager — Youth Engagement",
+    "journey.valu4.p1":"Led and scaled Egypt's largest university ambassador program from its 2024 launch, recruiting, training, and managing 750+ student ambassadors across leading public and private universities nationwide.",
+    "journey.valu4.li1":"Onboarded 63,673 new customers within the first two years",
+    "journey.valu4.li2":"Generated financing volumes exceeding EGP 554.5 million",
+    "journey.valu4.li3":"Completed over 61,481 transactions",
+    "journey.valu4.li4":"Delivered a net profit of EGP 58.6 million within the first two years",
+    "journey.valu4.li5":"Planned and led large-scale university activations and events nationwide",
+    "journey.valu3.role":"Sales Operations Supervisor",
+    "journey.valu3.p1":"Led the Sales Activation and Auto Loan Sales teams during the 2023 North Coast season, overseeing daily performance and KPIs across 15+ premium locations.",
+    "journey.valu3.li1":"Marassi · Marina · Porto Golf · Hacienda Bay · Telal · Amwaj · Almaza Bay · Ghazala Bay · Caesar Bay · Stella",
+    "journey.valu3.li2":"The team achieved the highest sales record in the company's North Coast history, earning official recognition",
+    "journey.valu2.role":"Team Leader — Field Sales",
+    "journey.valu2.p1":"Promoted to Team Leader, managing sales operations across key Giza locations, monitoring KPIs, and ensuring operational continuity and rapid customer issue resolution.",
+    "journey.valu2.li1":"Mall of Arabia · Smart Village · valU's first Sha2lbaz store · Al Ahly Sheikh Zayed Club · S Club · IKEA · Hyper One · Dandy Mall",
+    "journey.valu1.role":"Sales Agent",
+    "journey.valu1.p1":"Recognized as valU's Top Customer Activation Performer nationwide in 2022, personally activating 4,095 customers throughout the year — the highest individual record in the company. Awarded the Top Customer Activator title and a EGP 250,000 performance award in recognition of this outstanding achievement and contribution to customer growth.",
+    "journey.valu1.badge":"🏆 Top Customer Activation Performer — valU 2022",
+    "journey.azadea.role":"Sales Associate",
+    "journey.azadea.p1":"Delivered B2C premium retail sales in a high-footfall environment, with inventory and product responsibilities.",
+
+    "qd.eyebrow":"Current Role — Quick Discount App",
+    "qd.title":"Leading Three Growth Teams From Zero in Months",
+    "qd.sub":"Greater Cairo & Alexandria — three integrated growth pillars, one unified team.",
+    "qd.p1":"Designed a geographic territory mapping system to distribute the sales team evenly across Greater Cairo and Alexandria — each territory built around a center point covering multiple districts, ensuring fair coverage and higher operational efficiency.",
+    "qd.pillar1.label":"Student Ambassadors",
+    "qd.pillar1.h":"Youth Program Ambassadors",
+    "qd.pillar1.p":"Led and managed a student ambassador network across universities in Egypt, with comprehensive training on the app's features and effective promotion strategies.",
+    "qd.pillar1.tag":"25× customer base growth in 3 months",
+    "qd.pillar2.label":"Partner Branches",
+    "qd.pillar2.h":"Field Sales Team",
+    "qd.pillar2.p":"Built a field sales team from the ground up for partner activation, branch training, and customer issue resolution across Greater Cairo and Alexandria.",
+    "qd.pillar2.tag":"Restaurants · Cafés · Healthcare · Entertainment",
+    "qd.pillar3.label":"Activation & Retention",
+    "qd.pillar3.h":"Telesales Team",
+    "qd.pillar3.p":"Built a telesales team from the ground up to reactivate inactive users and drive conversion through the latest offers and platform updates.",
+    "qd.pillar3.tag":"Paid subscriptions & premium services",
+    "qd.growth.label":"User Base Growth (April – June 2026)",
+    "qd.growth.value":"1,800 → ~50,000",
+    "qd.growth.delta":"27× growth in 90 days",
+    "qd.map.caption":"11 Geographic Territories across Greater Cairo, Giza & Alexandria — each covering multiple districts around one center point",
+
+    "valu.eyebrow":"valU — EFG Hermes FinTech",
+    "valu.title":"Leading Egypt's Largest Youth Ambassador Program",
+    "valu.sub":"From sales agent to national program lead — five years of continuous growth within one team.",
+    "valu.g.cap1":"Ambassador Program Team Gathering",
+    "valu.uni.title":"University Presence",
+    "valu.uni.sub":"Direct activation across Egypt's leading public and private universities.",
+    "valu.tag.alex":"Alexandria University","valu.tag.ain":"Ain Shams University","valu.tag.helwan":"Helwan University",
+    "valu.tag.auc":"AUC","valu.tag.guc":"GUC","valu.tag.must":"MUST",
+    "valu.tag.sadat":"Sadat Academy","valu.tag.shorouk":"Shorouk Academy","valu.tag.cic":"CIC",
+    "valu.tag.eslsca":"ESLSCA","valu.tag.nile":"Nile University","valu.tag.herts":"University of Hertfordshire",
+    "valu.tag.aast":"AAST — Dokki","valu.tag.sv":"AAST — Smart Village","valu.tag.sheraton":"AAST — Sheraton",
+    "valu.exh.title":"Major Exhibitions & Events",
+    "valu.exh.lm":"Le Marché — across 4 years",
+    "valu.exh.other":"LA Market · Ceramica Market · Insomnia & more",
+    "valu.cert.title":"Certificates of Recognition",
+    "valu.cert.sub":"Three consecutive years of official recognition from valU leadership.",
+    "valu.cert1.name":"Top Achiever","valu.cert1.desc":"Highest sales achievement nationwide for 2022.",
+    "valu.cert2.name":"The Summer Ninja","valu.cert2.desc":"Led the summer campaign and North Coast operations 2023.",
+    "valu.cert3.name":"Above and Beyond","valu.cert3.desc":"Led the Youth Program to standout success in 2024.",
+    "valu.coach.title":"Training & Coaching",
+    "valu.coach.sub":"Building capability matters as much as hitting numbers — live training sessions for new ambassador cohorts.",
+    "valu.nc.title":"North Coast Operations — Summer 2023",
+    "valu.nc.sub":"Managed 15+ sales agents across the region's top coastal destinations throughout the season.",
+    "valu.media.title":"Media Presence",
+
+    "rc.eyebrow":"Egyptian Red Crescent — Volunteer Leader",
+    "rc.title":"Humanitarian Work When Duty Calls",
+    "rc.sub":"Volunteer team leader who helped organize some of the most significant humanitarian and diplomatic events hosted by the Egyptian Red Crescent.",
+    "rc.e1.h":"Visit of Mrs. Intisar El-Sisi",
+    "rc.e1.date":"December 6, 2023",
+    "rc.e1.p":"Co-organized the visit of the First Lady of Egypt to the Egyptian Red Crescent headquarters in Nasr City.",
+    "rc.e2.h":"Visit of Sigrid Kaag",
+    "rc.e2.date":"January 17, 2024",
+    "rc.e2.p":"Co-organized the visit of the UN Senior Humanitarian and Reconstruction Coordinator to the Rafah land crossing.",
+    "rc.e3.date":"December 2023",
+    "rc.e3.h":"International Volunteer Day (IVD2023)",
+    "rc.e3.p":"Led the organizing team at Al-Galaa Theatre, Egyptian Red Crescent Club.",
+    "rc.e4.date":"Rafah Crossing",
+    "rc.e4.h":"Logistics Services Center — El Arish",
+    "rc.e4.p":"On-ground presence with the Egyptian Red Crescent team supporting humanitarian aid operations at the border.",
+
+    "skills.eyebrow":"Skills & Education",
+    "skills.title":"Tools of Leadership & Execution",
+    "skills.c1.h":"Leadership & Management",
+    "skills.c1.i1":"Sales Team Building & Leadership","skills.c1.i2":"KPI Management & Performance Tracking","skills.c1.i3":"Coaching, Training & Team Development","skills.c1.i4":"Multi-Location & Multi-City Operations","skills.c1.i5":"Cross-Functional Team Coordination","skills.c1.i6":"Sales Operations Management",
+    "skills.c2.h":"Sales & Business Development",
+    "skills.c2.i1":"B2B & B2C Sales","skills.c2.i2":"Customer Acquisition & Activation","skills.c2.i3":"Market Expansion & Growth","skills.c2.i4":"Sales Strategy & Execution","skills.c2.i5":"Negotiation & Closing","skills.c2.i6":"Customer Retention & Reactivation","skills.c2.i7":"Ambassador & Campus Programs","skills.c2.i8":"Field Sales & Telesales Management",
+    "skills.c3.h":"Tools & Analytics",
+    "skills.c3.i1":"Advanced Excel & Google Sheets","skills.c3.i2":"Sales & Performance Reporting","skills.c3.i3":"Data Analysis & KPI Dashboards","skills.c3.i4":"Customer & Sales Performance Analytics","skills.c3.i5":"Microsoft Office Suite",
+    "skills.edu.title":"Education",
+    "skills.edu1.deg":"MBA — Master of Business Administration","skills.edu1.yr":"Completed 2026",
+    "skills.edu2.deg":"Bachelor of Business Administration","skills.edu2.yr":"Graduated 2018",
+    "skills.lang.ar.name":"Arabic","skills.lang.ar.level":"Native Proficiency",
+    "skills.lang.en.name":"English","skills.lang.en.level":"Full Professional Proficiency",
+
+    "cta.eyebrow":"Let's Talk",
+    "cta.title":"Always Open to Leading Real Growth",
+    "cta.sub":"Cairo, Egypt · khaledwagdy96@gmail.com · 01156910186",
+    "cta.btn1":"Connect on LinkedIn",
+    "cta.btn2":"Email Me",
+    "cta.updated":"© 2026"
+  }
+};
+
+function setLang(lang){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.setAttribute('data-lang', lang);
+  document.getElementById('btn-ar').classList.toggle('active', lang==='ar');
+  document.getElementById('btn-en').classList.toggle('active', lang==='en');
+
+  document.querySelectorAll('[data-t]').forEach(el=>{
+    const key = el.getAttribute('data-t');
+    if(translations[lang] && translations[lang][key] !== undefined){
+      el.innerHTML = translations[lang][key];
+    }
+  });
+
+  document.querySelectorAll('img[data-alt-ar]').forEach(img=>{
+    img.alt = lang === 'ar' ? img.getAttribute('data-alt-ar') : img.getAttribute('data-alt-en');
+  });
+
+  try{ localStorage.setItem('kw-lang', lang); }catch(e){}
+}
+
+/* Init language: default Arabic, but respect saved preference */
+(function initLang(){
+  let saved = 'en';
+  try{ saved = localStorage.getItem('kw-lang') || 'en'; }catch(e){}
+  setLang(saved);
+})();
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+const revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('in');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12, rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+
+/* ============================================================
+   COUNTER ANIMATION
+   ============================================================ */
+function animateCounter(el){
+  const raw = el.getAttribute('data-count');
+  const target = parseFloat(raw);
+  const decimals = raw.includes('.') ? raw.split('.')[1].length : 0;
+  const suffix = el.getAttribute('data-suffix') || '';
+  const duration = 1600;
+  const start = performance.now();
+  function tick(now){
+    const p = Math.min((now-start)/duration, 1);
+    const eased = 1 - Math.pow(1-p, 3);
+    const val = eased * target;
+    el.textContent = val.toLocaleString('en-US', {minimumFractionDigits:decimals, maximumFractionDigits:decimals}) + suffix;
+    if(p < 1) requestAnimationFrame(tick);
+    else el.textContent = target.toLocaleString('en-US', {minimumFractionDigits:decimals, maximumFractionDigits:decimals}) + suffix;
+  }
+  requestAnimationFrame(tick);
+}
+const counterObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      animateCounter(entry.target);
+      counterObserver.unobserve(entry.target);
+    }
+  });
+},{threshold:0.4});
+document.querySelectorAll('[data-count]').forEach(el=>counterObserver.observe(el));
+
+/* ============================================================
+   GROWTH BAR FILL ANIMATION
+   ============================================================ */
+const barObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const fill = entry.target.getAttribute('data-fill');
+      entry.target.style.width = fill + '%';
+      barObserver.unobserve(entry.target);
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('.growth-bar-fill').forEach(el=>barObserver.observe(el));
+
+/* ============================================================
+   V3 — LOADER
+   ============================================================ */
+window.addEventListener('load', ()=>{
+  setTimeout(()=>{
+    document.getElementById('loader').classList.add('done');
+  }, 500);
+});
+// Fallback in case load event already fired
+setTimeout(()=>{ document.getElementById('loader').classList.add('done'); }, 2200);
+
+/* ============================================================
+   V3 — SCROLL PROGRESS BAR
+   ============================================================ */
+const progressBar = document.getElementById('scroll-progress');
+function updateProgress(){
+  const h = document.documentElement;
+  const scrolled = h.scrollTop;
+  const height = h.scrollHeight - h.clientHeight;
+  const pct = height > 0 ? (scrolled / height) * 100 : 0;
+  progressBar.style.width = pct + '%';
+}
+window.addEventListener('scroll', updateProgress, {passive:true});
+updateProgress();
+
+/* ============================================================
+   V3 — CUSTOM CURSOR (desktop only)
+   ============================================================ */
+if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+  const dot = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  let mx=0,my=0,rx=0,ry=0;
+  window.addEventListener('mousemove', e=>{
+    mx=e.clientX; my=e.clientY;
+    dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%,-50%)`;
+  });
+  function ringLoop(){
+    rx += (mx-rx)*0.18; ry += (my-ry)*0.18;
+    ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%)`;
+    requestAnimationFrame(ringLoop);
+  }
+  ringLoop();
+  document.querySelectorAll('a, button, .g-item, .ev-item, .cert-card, .work-step, .t-zone, .believe-item').forEach(el=>{
+    el.addEventListener('mouseenter', ()=>ring.classList.add('grow'));
+    el.addEventListener('mouseleave', ()=>ring.classList.remove('grow'));
+  });
+}
+
+/* ============================================================
+   V3 — MAGNETIC BUTTONS
+   ============================================================ */
+if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+  document.querySelectorAll('.magnetic').forEach(btn=>{
+    btn.addEventListener('mousemove', e=>{
+      const r = btn.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width/2;
+      const y = e.clientY - r.top - r.height/2;
+      btn.style.transform = `translate(${x*0.25}px, ${y*0.35}px)`;
+    });
+    btn.addEventListener('mouseleave', ()=>{ btn.style.transform = 'translate(0,0)'; });
+  });
+}
+
+/* ============================================================
+   V3 — NAVBAR: scrolled state + active section highlighting
+   ============================================================ */
+const siteNav = document.getElementById('site-nav');
+const navLinks = document.querySelectorAll('.nav-links a');
+const navSections = ['hero','journey','valu','recognition','redcrescent','mba','skills']
+  .map(id=>document.getElementById(id)).filter(Boolean);
+
+function onNavScroll(){
+  siteNav.classList.toggle('scrolled', window.scrollY > 60);
+
+  let current = navSections[0];
+  const scrollPos = window.scrollY + window.innerHeight * 0.35;
+  navSections.forEach(sec=>{
+    const top = sec.getBoundingClientRect().top + window.scrollY;
+    if(top <= scrollPos) current = sec;
+  });
+  navLinks.forEach(link=>{
+    link.classList.toggle('active', link.getAttribute('data-section') === current.id);
+  });
+
+  document.getElementById('back-to-top').classList.toggle('show', window.scrollY > 900);
+}
+window.addEventListener('scroll', onNavScroll, {passive:true});
+onNavScroll();
+
+document.getElementById('back-to-top').addEventListener('click', ()=>{
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+/* ============================================================
+   V3 — MOBILE MENU
+   ============================================================ */
+const burgerBtn = document.getElementById('burger-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+const mobileMenuClose = document.getElementById('mobile-menu-close');
+if(burgerBtn){
+  burgerBtn.addEventListener('click', ()=> mobileMenu.classList.add('open'));
+  mobileMenuClose.addEventListener('click', ()=> mobileMenu.classList.remove('open'));
+  mobileMenu.querySelectorAll('a').forEach(a=>{
+    a.addEventListener('click', ()=> mobileMenu.classList.remove('open'));
+  });
+}
+</script>
+</body>
+</html>
